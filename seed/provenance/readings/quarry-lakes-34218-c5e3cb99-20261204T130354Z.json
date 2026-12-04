@@ -1,0 +1,70 @@
+{
+  "prompt_version": "spike-1",
+  "prompt": "You are reading a crop of a historical USGS topographic map.\nReport only features that are visually supported in this image, in these classes:\n- quarry_gravel_pit: quarry or gravel pit (label or map symbol)\n- mine: mine (label or map symbol)\n- cemetery: cemetery (label or map symbol)\n- oil_gas_well: oil or gas well symbol or label\n\nRules:\n- Do not infer safety, contamination, current condition, or whether anything physically disappeared.\n- Do not report anything you cannot see in this image. If nothing qualifies, return an empty list.\n- \"label\" is the text exactly as printed on the map, character for character, or null if the detection has no visible text.\n- \"box\" is the normalized bounding box [x_min, y_min, x_max, y_max], values 0..1, origin top-left, of the visible evidence (the label text or symbol) you are citing. It is not the footprint of the real-world feature.\n- \"uncertainty\" is \"low\", \"medium\" or \"high\" (how unsure you are that this detection is correct), and \"uncertainty_reason\" is one short sentence.\n- Edges, legends and blank areas give no evidence. Do not guess.\n\nReturn JSON only, in this shape:\n{\"detections\": [{\"class\": \"<one of the classes>\", \"label\": \"<verbatim text or null>\", \"box\": [0.0, 0.0, 0.0, 0.0], \"uncertainty\": \"low|medium|high\", \"uncertainty_reason\": \"<short>\"}]}\n",
+  "model": "gemini-3.8-flash",
+  "image_path": "internal/research/evidence/quarry-lakes-34218.png",
+  "image_sha256": "c5e3cb99129bade69e5c8bf01ab79fb8bce3a988c0acd31114ac2554297fa4a8",
+  "started_utc": "2026-12-04T13:03:54Z",
+  "note": "Detections are model readings of this crop, not ground truth. Uncertainty is not calibrated accuracy. Empty means none reported.",
+  "http_status": 200,
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1421,
+    "candidatesTokenCount": 223,
+    "totalTokenCount": 3177,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 357
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1064
+      }
+    ],
+    "thoughtsTokenCount": 1533,
+    "serviceTier": "standard"
+  },
+  "response_text": "{\"detections\": [{\"class\": \"quarry_gravel_pit\", \"label\": \"Gravel Pits\", \"box\": [0.0, 0.144, 0.103, 0.178], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear text label for gravel pits.\"}, {\"class\": \"quarry_gravel_pit\", \"label\": null, \"box\": [0.064, 0.176, 0.082, 0.198], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Standard crossed-picks map symbol for a gravel pit or quarry.\"}, {\"class\": \"quarry_gravel_pit\", \"label\": \"GRAVEL PITS\", \"box\": [0.244, 0.852, 0.395, 0.88], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear text label for gravel pits.\"}]}",
+  "detections": [
+    {
+      "class": "quarry_gravel_pit",
+      "label": "Gravel Pits",
+      "box": [
+        0.0,
+        0.144,
+        0.103,
+        0.178
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear text label for gravel pits."
+    },
+    {
+      "class": "quarry_gravel_pit",
+      "label": null,
+      "box": [
+        0.064,
+        0.176,
+        0.082,
+        0.198
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Standard crossed-picks map symbol for a gravel pit or quarry."
+    },
+    {
+      "class": "quarry_gravel_pit",
+      "label": "GRAVEL PITS",
+      "box": [
+        0.244,
+        0.852,
+        0.395,
+        0.88
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear text label for gravel pits."
+    }
+  ],
+  "rejected": [],
+  "status": "ok",
+  "elapsed_seconds": 16.718
+}

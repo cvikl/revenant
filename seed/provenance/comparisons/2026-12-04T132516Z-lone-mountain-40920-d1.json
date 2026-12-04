@@ -1,0 +1,75 @@
+{
+  "earlier_objectid": 40920,
+  "detection_id": "d1",
+  "earlier_detection": {
+    "id": "d1",
+    "class": "cemetery",
+    "label": "Cemetery",
+    "box": [
+      0.17,
+      0.288,
+      0.498,
+      0.366
+    ],
+    "uncertainty": "low",
+    "uncertainty_reason": "Clear label for a cemetery."
+  },
+  "earlier_reading": {
+    "origin": "saved",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "spike-1",
+    "read_utc": "2026-12-04T13:08:52Z"
+  },
+  "scope": "Only the selected earlier feature is compared; other features of the same class may remain elsewhere in these crops.",
+  "origin": "live",
+  "created_utc": "2026-12-04T13:25:16Z",
+  "checks": [
+    {
+      "status": "not_detected",
+      "earlier_label": "Cemetery",
+      "later_label": null,
+      "later_box": null,
+      "explanation": "The cemetery and its label shown in the earlier map are no longer depicted in the later map; the area now shows Roosevelt Junior High School, residential streets, and a reservoir.",
+      "limitation": "This comparison reflects only what is drawn on the maps and does not confirm the physical condition or removal of remains on the ground.",
+      "objectid": 35697,
+      "label": "1947 base",
+      "scan_id": 300059,
+      "effective_year": 1947,
+      "earlier_sha256": "87bbef93c257aa250df8f8992e9c69c9a76d410dacae69475d4489c219adcb21",
+      "later_sha256": "1da7b60127f8bea1cd4779464dc089161ce1bd4f6d09e270cf5fda3c8d85a4f8",
+      "finish_reason": "STOP",
+      "model": "gemini-3.8-flash",
+      "prompt_version": "revenant-compare-1",
+      "read_utc": "2026-12-04T13:24:59Z",
+      "elapsed_seconds": 8.62,
+      "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20North_300059_1947_24000_geo.tif",
+      "coverage_note": null
+    },
+    {
+      "status": "not_detected",
+      "earlier_label": "Cemetery",
+      "later_label": null,
+      "later_box": null,
+      "explanation": "The cemetery and its label shown north of Lone Mountain in the earlier map are no longer depicted in the later map, which shows the area developed with a street grid, schools (Roosevelt Jr HS and Geary Sch), and urban tint.",
+      "limitation": "This comparison reflects only the cartographic features printed on the two historical map editions and does not determine physical ground conditions.",
+      "objectid": 35694,
+      "label": "1956 base",
+      "scan_id": 300062,
+      "effective_year": 1956,
+      "earlier_sha256": "87bbef93c257aa250df8f8992e9c69c9a76d410dacae69475d4489c219adcb21",
+      "later_sha256": "d652ae673d3485e5190f524dfb2594b8db449a340334cbca5e81f5be65361a64",
+      "finish_reason": "STOP",
+      "model": "gemini-3.8-flash",
+      "prompt_version": "revenant-compare-1",
+      "read_utc": "2026-12-04T13:25:07Z",
+      "elapsed_seconds": 8.27,
+      "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20North_300062_1956_24000_geo.tif",
+      "coverage_note": null
+    }
+  ],
+  "summary": {
+    "state": "candidate_vanished",
+    "negative_editions": 2,
+    "reason": "Not depicted in two distinct later map editions after the last positive review. A map-change candidate, not proof of physical disappearance."
+  }
+}

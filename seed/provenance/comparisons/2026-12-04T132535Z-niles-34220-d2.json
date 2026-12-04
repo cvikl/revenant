@@ -1,0 +1,80 @@
+{
+  "earlier_objectid": 34220,
+  "detection_id": "d2",
+  "earlier_detection": {
+    "id": "d2",
+    "class": "quarry_gravel_pit",
+    "label": "Gravel Pits",
+    "box": [
+      0.276,
+      0.741,
+      0.38,
+      0.772
+    ],
+    "uncertainty": "low",
+    "uncertainty_reason": "Clear label adjacent to pit ponds along the creek."
+  },
+  "earlier_reading": {
+    "origin": "saved",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "spike-1",
+    "read_utc": "2026-12-04T13:01:36Z"
+  },
+  "scope": "Only the selected earlier feature is compared; other features of the same class may remain elsewhere in these crops.",
+  "origin": "live",
+  "created_utc": "2026-12-04T13:25:35Z",
+  "checks": [
+    {
+      "status": "depicted",
+      "earlier_label": "Gravel Pits",
+      "later_label": "GRAVEL PITS",
+      "later_box": [
+        0.241,
+        0.853,
+        0.395,
+        0.883
+      ],
+      "explanation": "The gravel pits feature along Alameda Creek remains depicted in the later map, with the printed label 'GRAVEL PITS' positioned slightly farther south within one of the water-filled excavation basins.",
+      "limitation": "This comparison indicates only what is depicted on the printed topographic map editions and does not reflect current operational status or physical conditions on the ground.",
+      "objectid": 34216,
+      "label": "1961 base \u00b7 1973 photorevision",
+      "scan_id": 293550,
+      "effective_year": 1973,
+      "earlier_sha256": "1bcf257c199c6e37409760d544fb7c053e63dcd3241e7fbc6149e9ce5cc0b3ab",
+      "later_sha256": "52ef67a1c4f0895f62b557bcc6c24b16989d0c4c37ad96c265df21ee9f395e5d",
+      "finish_reason": "STOP",
+      "model": "gemini-3.8-flash",
+      "prompt_version": "revenant-compare-1",
+      "read_utc": "2026-12-04T13:25:16Z",
+      "elapsed_seconds": 10.14,
+      "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293550_1961_24000_geo.tif",
+      "coverage_note": null
+    },
+    {
+      "status": "not_detected",
+      "earlier_label": "Gravel Pits",
+      "later_label": null,
+      "later_box": null,
+      "explanation": "The 'Gravel Pits' label and associated gravel pit depictions along Alameda Creek are no longer shown in the later map, where the area has been redrawn with revised watercourse and urban tint features.",
+      "limitation": "This comparison reflects only changes in cartographic representation between the two map editions and does not confirm physical ground conditions.",
+      "objectid": 34214,
+      "label": "1961 base \u00b7 1980 photorevision",
+      "scan_id": 293551,
+      "effective_year": 1980,
+      "earlier_sha256": "1bcf257c199c6e37409760d544fb7c053e63dcd3241e7fbc6149e9ce5cc0b3ab",
+      "later_sha256": "cba16cecbd968ae138b2b002715b405718ddfda780f0ffed435d16ec85930e6f",
+      "finish_reason": "STOP",
+      "model": "gemini-3.8-flash",
+      "prompt_version": "revenant-compare-1",
+      "read_utc": "2026-12-04T13:25:26Z",
+      "elapsed_seconds": 9.32,
+      "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293551_1961_24000_geo.tif",
+      "coverage_note": null
+    }
+  ],
+  "summary": {
+    "state": "insufficient_evidence",
+    "negative_editions": 1,
+    "reason": "Fewer than two distinct later non-detections. Do not flag as vanished."
+  }
+}

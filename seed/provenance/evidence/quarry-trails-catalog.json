@@ -1,0 +1,5064 @@
+{
+  "query_url": "https://historical1.arcgis.com/arcgis/rest/services/USGS_Historical_Topographic_Maps/ImageServer/query?f=json&geometry=-83.073%2C40.003&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&where=Category%3D1+AND+Map_Scale%3C%3D62500&outFields=%2A&returnGeometry=false&orderByFields=Year&resultRecordCount=200",
+  "result": {
+    "objectIdFieldName": "OBJECTID",
+    "fields": [
+      {
+        "name": "OBJECTID",
+        "type": "esriFieldTypeOID",
+        "alias": "OBJECTID",
+        "domain": null
+      },
+      {
+        "name": "Shape",
+        "type": "esriFieldTypeGeometry",
+        "alias": "Shape",
+        "domain": null
+      },
+      {
+        "name": "Name",
+        "type": "esriFieldTypeString",
+        "alias": "Name",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "MinPS",
+        "type": "esriFieldTypeDouble",
+        "alias": "MinPS",
+        "domain": null
+      },
+      {
+        "name": "MaxPS",
+        "type": "esriFieldTypeDouble",
+        "alias": "MaxPS",
+        "domain": null
+      },
+      {
+        "name": "LowPS",
+        "type": "esriFieldTypeDouble",
+        "alias": "LowPS",
+        "domain": null
+      },
+      {
+        "name": "HighPS",
+        "type": "esriFieldTypeDouble",
+        "alias": "HighPS",
+        "domain": null
+      },
+      {
+        "name": "Category",
+        "type": "esriFieldTypeInteger",
+        "alias": "Category",
+        "domain": {
+          "type": "codedValue",
+          "name": "MosaicCatalogItemCategoryDomain",
+          "description": "Catalog item categories.",
+          "codedValues": [
+            {
+              "name": "Unknown",
+              "code": 0
+            },
+            {
+              "name": "Primary",
+              "code": 1
+            },
+            {
+              "name": "Overview",
+              "code": 2
+            },
+            {
+              "name": "Unprocessed Overview",
+              "code": 3
+            },
+            {
+              "name": "Partial Overview",
+              "code": 4
+            },
+            {
+              "name": "Inactive",
+              "code": 5
+            },
+            {
+              "name": "Uploaded",
+              "code": 253
+            },
+            {
+              "name": "Incomplete",
+              "code": 254
+            },
+            {
+              "name": "Custom",
+              "code": 255
+            }
+          ],
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue"
+        }
+      },
+      {
+        "name": "Tag",
+        "type": "esriFieldTypeString",
+        "alias": "Tag",
+        "domain": null,
+        "length": 20
+      },
+      {
+        "name": "GroupName",
+        "type": "esriFieldTypeString",
+        "alias": "GroupName",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "ProductName",
+        "type": "esriFieldTypeString",
+        "alias": "ProductName",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "CenterX",
+        "type": "esriFieldTypeDouble",
+        "alias": "CenterX",
+        "domain": null
+      },
+      {
+        "name": "CenterY",
+        "type": "esriFieldTypeDouble",
+        "alias": "CenterY",
+        "domain": null
+      },
+      {
+        "name": "ZOrder",
+        "type": "esriFieldTypeInteger",
+        "alias": "ZOrder",
+        "domain": null
+      },
+      {
+        "name": "Scan_Id",
+        "type": "esriFieldTypeDouble",
+        "alias": "Scan_Id",
+        "domain": null
+      },
+      {
+        "name": "Pub_Usgs",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Usgs",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Army_Corp_Eng",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Army_Corp_Eng",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Army_Map",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Army_Map",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_War_Dept",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_War_Dept",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Military_Other",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Military_Other",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Forest_Serv",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Forest_Serv",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Reclamation",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Reclamation",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Bur_Land_Mgmt",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Bur_Land_Mgmt",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Natl_Park_Serv",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Natl_Park_Serv",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Indian_Affairs",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Indian_Affairs",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Epa",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Epa",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Tenn_Valley_Auth",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Tenn_Valley_Auth",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Pub_Uscommerce",
+        "type": "esriFieldTypeString",
+        "alias": "Pub_Uscommerce",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Scan_Contributor",
+        "type": "esriFieldTypeString",
+        "alias": "Scan_Contributor",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Scanner_Resolution",
+        "type": "esriFieldTypeDouble",
+        "alias": "Scanner_Resolution",
+        "domain": null
+      },
+      {
+        "name": "Mid_Long",
+        "type": "esriFieldTypeDouble",
+        "alias": "Mid_Long",
+        "domain": null
+      },
+      {
+        "name": "dataset_id",
+        "type": "esriFieldTypeString",
+        "alias": "dataset_id",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "SOrder",
+        "type": "esriFieldTypeInteger",
+        "alias": "SOrder",
+        "domain": null
+      },
+      {
+        "name": "SLevelPS",
+        "type": "esriFieldTypeDouble",
+        "alias": "SLevelPS",
+        "domain": null
+      },
+      {
+        "name": "Series",
+        "type": "esriFieldTypeString",
+        "alias": "Series",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Version",
+        "type": "esriFieldTypeString",
+        "alias": "Version",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Cell_ID",
+        "type": "esriFieldTypeInteger",
+        "alias": "Cell ID",
+        "domain": null
+      },
+      {
+        "name": "Pub_US_Commerce",
+        "type": "esriFieldTypeString",
+        "alias": "Pub US Commerce",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Link_to_HTMC_Metadata",
+        "type": "esriFieldTypeString",
+        "alias": "Link to HTMC Metadata",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Download_GeoPDF",
+        "type": "esriFieldTypeString",
+        "alias": "Download GeoPDF",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "View_FGDC_Metadata_XML",
+        "type": "esriFieldTypeString",
+        "alias": "View FGDC Metadata XML",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "View_Thumbnail_Image",
+        "type": "esriFieldTypeString",
+        "alias": "View Thumbnail Image",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "File_name",
+        "type": "esriFieldTypeString",
+        "alias": "File_name",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "State",
+        "type": "esriFieldTypeString",
+        "alias": "State",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Year",
+        "type": "esriFieldTypeInteger",
+        "alias": "Year",
+        "domain": null
+      },
+      {
+        "name": "Scan_File_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Map ID",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Map_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Map Name",
+        "domain": null,
+        "length": 100
+      },
+      {
+        "name": "DateCurrent",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Date Current",
+        "domain": null
+      },
+      {
+        "name": "Date_On_Map",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Date on Map",
+        "domain": null
+      },
+      {
+        "name": "Map_Scale",
+        "type": "esriFieldTypeInteger",
+        "alias": "Map Scale",
+        "domain": null
+      },
+      {
+        "name": "Primary_State",
+        "type": "esriFieldTypeString",
+        "alias": "Primary State",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "Planimetric",
+        "type": "esriFieldTypeString",
+        "alias": "Planimetric",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Shaded_Relief",
+        "type": "esriFieldTypeString",
+        "alias": "Shaded Relief",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Orthophoto",
+        "type": "esriFieldTypeString",
+        "alias": "Orthophoto",
+        "domain": null,
+        "length": 5
+      },
+      {
+        "name": "Special_Map",
+        "type": "esriFieldTypeString",
+        "alias": "Special Map",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Special_Printing",
+        "type": "esriFieldTypeString",
+        "alias": "Special Printing",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Advance",
+        "type": "esriFieldTypeString",
+        "alias": "Advance Copy",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Preliminary",
+        "type": "esriFieldTypeString",
+        "alias": "Preliminary Edition",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Provisional",
+        "type": "esriFieldTypeString",
+        "alias": "Provisional Copy",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Interim",
+        "type": "esriFieldTypeString",
+        "alias": "Interim Edition",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Woodland_Tint",
+        "type": "esriFieldTypeString",
+        "alias": "Woodland Tint",
+        "domain": null,
+        "length": 1
+      },
+      {
+        "name": "Visual_Version",
+        "type": "esriFieldTypeString",
+        "alias": "Visual Version",
+        "domain": null,
+        "length": 2
+      },
+      {
+        "name": "Keywords",
+        "type": "esriFieldTypeString",
+        "alias": "Keywords",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Map_Language",
+        "type": "esriFieldTypeString",
+        "alias": "Map Language",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "Photo_Inspection",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Photo Inspection Year",
+        "domain": null
+      },
+      {
+        "name": "Photo_Revision",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Photo Revision Year",
+        "domain": null
+      },
+      {
+        "name": "Imprint_Year",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Imprint Year",
+        "domain": null
+      },
+      {
+        "name": "Aerial_Photo_Year",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Aerial Photo Year",
+        "domain": null
+      },
+      {
+        "name": "Field_Check_Year",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Field Check Year",
+        "domain": null
+      },
+      {
+        "name": "Edit_Year",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Edit Year",
+        "domain": null
+      },
+      {
+        "name": "Survey_Year",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Survey Year",
+        "domain": null
+      },
+      {
+        "name": "Datum",
+        "type": "esriFieldTypeString",
+        "alias": "Datum",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "Projection",
+        "type": "esriFieldTypeString",
+        "alias": "Projection",
+        "domain": null,
+        "length": 50
+      },
+      {
+        "name": "N_Lat",
+        "type": "esriFieldTypeDouble",
+        "alias": "North Latitude",
+        "domain": null
+      },
+      {
+        "name": "S_Lat",
+        "type": "esriFieldTypeDouble",
+        "alias": "South Latitude",
+        "domain": null
+      },
+      {
+        "name": "W_Long",
+        "type": "esriFieldTypeDouble",
+        "alias": "West Longitude",
+        "domain": null
+      },
+      {
+        "name": "E_Long",
+        "type": "esriFieldTypeDouble",
+        "alias": "East Longitude",
+        "domain": null
+      },
+      {
+        "name": "Visual_Version_Number",
+        "type": "esriFieldTypeString",
+        "alias": "Visual_Version_Number",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Photo_Inspection_Year",
+        "type": "esriFieldTypeDouble",
+        "alias": "Photo_Inspection_Year",
+        "domain": null
+      },
+      {
+        "name": "Photo_Revision_Year",
+        "type": "esriFieldTypeDouble",
+        "alias": "Photo_Revision_Year",
+        "domain": null
+      },
+      {
+        "name": "Scale",
+        "type": "esriFieldTypeInteger",
+        "alias": "Scale",
+        "domain": null
+      },
+      {
+        "name": "Cell_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Cell Name",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Primary_State_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Primary State Name",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "DateCurren",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "DateCurren",
+        "domain": null
+      },
+      {
+        "name": "DownloadG",
+        "type": "esriFieldTypeString",
+        "alias": "DownloadG",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "Citation",
+        "type": "esriFieldTypeString",
+        "alias": "Citation",
+        "domain": null,
+        "length": 255
+      },
+      {
+        "name": "isDefault",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "isDefault",
+        "domain": null
+      },
+      {
+        "name": "Shape_Length",
+        "type": "esriFieldTypeDouble",
+        "alias": "Shape_Length",
+        "domain": null
+      },
+      {
+        "name": "Shape_Area",
+        "type": "esriFieldTypeDouble",
+        "alias": "Shape_Area",
+        "domain": null
+      }
+    ],
+    "geometryType": "esriGeometryPolygon",
+    "spatialReference": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    },
+    "features": [
+      {
+        "attributes": {
+          "OBJECTID": 123435,
+          "Name": "Ohio_attributes_table; OID=3121",
+          "MinPS": 0,
+          "MaxPS": 76.705,
+          "LowPS": 2.636383196362777,
+          "HighPS": 10.545532785451108,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9253422.77274996,
+          "CenterY": 4884167.200203443,
+          "ZOrder": 10,
+          "Scan_Id": 224928,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 53570,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5320852",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/62500/OH_Dublin_224928_1901_62500_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/62500/OH_Dublin_224928_1901_62500_tn.jpg",
+          "File_name": "OH_Dublin_224928_1901_62500.tif",
+          "State": "OH",
+          "Year": 1901,
+          "Scan_File_Name": "OH_Dublin_224928_1901_62500.tif",
+          "Map_Name": "Dublin",
+          "DateCurrent": 1901,
+          "Date_On_Map": 1901,
+          "Map_Scale": 62500,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "N",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1955,
+          "Aerial_Photo_Year": null,
+          "Field_Check_Year": null,
+          "Edit_Year": null,
+          "Survey_Year": 1901,
+          "Datum": "NAD27",
+          "Projection": "Polyconic",
+          "N_Lat": 40.25,
+          "S_Lat": 40,
+          "W_Long": -83.25,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1901,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Dublin_224928_1901_62500_geo.tif",
+          "Citation": "U.S. Geological Survey, Dublin [map], 1:62500, Topographic Quadrangle Map, Dublin, OH, 1955.",
+          "isDefault": 1,
+          "Shape_Length": 128453.87110337676,
+          "Shape_Area": 1012935462.9776437
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9267338.1756,
+                4865969.054399997
+              ],
+              [
+                -9267338.1846,
+                4867699.168499999
+              ],
+              [
+                -9267338.1937,
+                4869429.584399998
+              ],
+              [
+                -9267338.2027,
+                4871160.302299999
+              ],
+              [
+                -9267338.2118,
+                4872891.322300002
+              ],
+              [
+                -9267338.2208,
+                4874622.644699998
+              ],
+              [
+                -9267338.2299,
+                4876354.2695999965
+              ],
+              [
+                -9267338.2389,
+                4878086.197099999
+              ],
+              [
+                -9267338.2479,
+                4879818.427599996
+              ],
+              [
+                -9267338.257,
+                4881550.961099997
+              ],
+              [
+                -9267338.266,
+                4883283.797799997
+              ],
+              [
+                -9267338.2751,
+                4885016.938000001
+              ],
+              [
+                -9267338.2841,
+                4886750.381700002
+              ],
+              [
+                -9267338.2932,
+                4888484.129299998
+              ],
+              [
+                -9267338.3022,
+                4890218.180799998
+              ],
+              [
+                -9267338.3112,
+                4891952.536399998
+              ],
+              [
+                -9267338.3203,
+                4893687.196400002
+              ],
+              [
+                -9267338.3293,
+                4895422.1608000025
+              ],
+              [
+                -9267338.3384,
+                4897157.43
+              ],
+              [
+                -9267338.3474,
+                4898893.004000001
+              ],
+              [
+                -9267338.3565,
+                4900628.883100003
+              ],
+              [
+                -9267338.3654,
+                4902365.067299999
+              ],
+              [
+                -9266013.0765,
+                4902365.075000003
+              ],
+              [
+                -9264687.7876,
+                4902365.0825999975
+              ],
+              [
+                -9263362.4987,
+                4902365.090300001
+              ],
+              [
+                -9262037.2098,
+                4902365.097900003
+              ],
+              [
+                -9260711.9209,
+                4902365.105599999
+              ],
+              [
+                -9259386.632,
+                4902365.113200001
+              ],
+              [
+                -9258061.3431,
+                4902365.120800003
+              ],
+              [
+                -9256736.0542,
+                4902365.1285
+              ],
+              [
+                -9255410.7653,
+                4902365.136100002
+              ],
+              [
+                -9254085.4764,
+                4902365.143799998
+              ],
+              [
+                -9252760.1875,
+                4902365.1514
+              ],
+              [
+                -9251434.8986,
+                4902365.159100004
+              ],
+              [
+                -9250109.6098,
+                4902365.166699998
+              ],
+              [
+                -9248784.3209,
+                4902365.174400002
+              ],
+              [
+                -9247459.032,
+                4902365.181999996
+              ],
+              [
+                -9246133.7431,
+                4902365.1897
+              ],
+              [
+                -9244808.4542,
+                4902365.197300002
+              ],
+              [
+                -9243483.1653,
+                4902365.2048999965
+              ],
+              [
+                -9242157.8764,
+                4902365.2126
+              ],
+              [
+                -9240832.5875,
+                4902365.220200002
+              ],
+              [
+                -9239507.2986,
+                4902365.227899998
+              ],
+              [
+                -9239507.2939,
+                4900629.052900001
+              ],
+              [
+                -9239507.2893,
+                4898893.183200002
+              ],
+              [
+                -9239507.2846,
+                4897157.618500002
+              ],
+              [
+                -9239507.28,
+                4895422.3587
+              ],
+              [
+                -9239507.2754,
+                4893687.4036
+              ],
+              [
+                -9239507.2707,
+                4891952.752999999
+              ],
+              [
+                -9239507.2661,
+                4890218.4067
+              ],
+              [
+                -9239507.2615,
+                4888484.364600003
+              ],
+              [
+                -9239507.2568,
+                4886750.626400001
+              ],
+              [
+                -9239507.2522,
+                4885017.192000002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9254085.3307,
+                4865969.224100001
+              ],
+              [
+                -9255410.6152,
+                4865969.207199998
+              ],
+              [
+                -9256735.8997,
+                4865969.190200001
+              ],
+              [
+                -9258061.1841,
+                4865969.173199996
+              ],
+              [
+                -9259386.4686,
+                4865969.156199999
+              ],
+              [
+                -9260711.7531,
+                4865969.139200002
+              ],
+              [
+                -9262037.0376,
+                4865969.122299999
+              ],
+              [
+                -9263362.3221,
+                4865969.105300002
+              ],
+              [
+                -9264687.6066,
+                4865969.088299997
+              ],
+              [
+                -9266012.8911,
+                4865969.0713
+              ],
+              [
+                -9267338.1756,
+                4865969.054399997
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 123433,
+          "Name": "Ohio_attributes_table; OID=3119",
+          "MinPS": 0,
+          "MaxPS": 76.705,
+          "LowPS": 2.6338588043210676,
+          "HighPS": 10.53543521728427,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9253422.77274996,
+          "CenterY": 4884167.200203443,
+          "ZOrder": 10,
+          "Scan_Id": 224933,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 53570,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5320856",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/62500/OH_Dublin_224933_1903_62500_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/62500/OH_Dublin_224933_1903_62500_tn.jpg",
+          "File_name": "OH_Dublin_224933_1903_62500.tif",
+          "State": "OH",
+          "Year": 1903,
+          "Scan_File_Name": "OH_Dublin_224933_1903_62500.tif",
+          "Map_Name": "Dublin",
+          "DateCurrent": 1903,
+          "Date_On_Map": 1903,
+          "Map_Scale": 62500,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "N",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1946,
+          "Aerial_Photo_Year": null,
+          "Field_Check_Year": null,
+          "Edit_Year": null,
+          "Survey_Year": 1901,
+          "Datum": "Unstated",
+          "Projection": "Polyconic",
+          "N_Lat": 40.25,
+          "S_Lat": 40,
+          "W_Long": -83.25,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1903,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Dublin_224933_1903_62500_geo.tif",
+          "Citation": "U.S. Geological Survey, Dublin [map], 1:62500, Topographic Quadrangle Map, Dublin, OH, 1946.",
+          "isDefault": 1,
+          "Shape_Length": 128453.87110337676,
+          "Shape_Area": 1012935462.9776437
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9267338.1756,
+                4865969.054399997
+              ],
+              [
+                -9267338.1846,
+                4867699.168499999
+              ],
+              [
+                -9267338.1937,
+                4869429.584399998
+              ],
+              [
+                -9267338.2027,
+                4871160.302299999
+              ],
+              [
+                -9267338.2118,
+                4872891.322300002
+              ],
+              [
+                -9267338.2208,
+                4874622.644699998
+              ],
+              [
+                -9267338.2299,
+                4876354.2695999965
+              ],
+              [
+                -9267338.2389,
+                4878086.197099999
+              ],
+              [
+                -9267338.2479,
+                4879818.427599996
+              ],
+              [
+                -9267338.257,
+                4881550.961099997
+              ],
+              [
+                -9267338.266,
+                4883283.797799997
+              ],
+              [
+                -9267338.2751,
+                4885016.938000001
+              ],
+              [
+                -9267338.2841,
+                4886750.381700002
+              ],
+              [
+                -9267338.2932,
+                4888484.129299998
+              ],
+              [
+                -9267338.3022,
+                4890218.180799998
+              ],
+              [
+                -9267338.3112,
+                4891952.536399998
+              ],
+              [
+                -9267338.3203,
+                4893687.196400002
+              ],
+              [
+                -9267338.3293,
+                4895422.1608000025
+              ],
+              [
+                -9267338.3384,
+                4897157.43
+              ],
+              [
+                -9267338.3474,
+                4898893.004000001
+              ],
+              [
+                -9267338.3565,
+                4900628.883100003
+              ],
+              [
+                -9267338.3654,
+                4902365.067299999
+              ],
+              [
+                -9266013.0765,
+                4902365.075000003
+              ],
+              [
+                -9264687.7876,
+                4902365.0825999975
+              ],
+              [
+                -9263362.4987,
+                4902365.090300001
+              ],
+              [
+                -9262037.2098,
+                4902365.097900003
+              ],
+              [
+                -9260711.9209,
+                4902365.105599999
+              ],
+              [
+                -9259386.632,
+                4902365.113200001
+              ],
+              [
+                -9258061.3431,
+                4902365.120800003
+              ],
+              [
+                -9256736.0542,
+                4902365.1285
+              ],
+              [
+                -9255410.7653,
+                4902365.136100002
+              ],
+              [
+                -9254085.4764,
+                4902365.143799998
+              ],
+              [
+                -9252760.1875,
+                4902365.1514
+              ],
+              [
+                -9251434.8986,
+                4902365.159100004
+              ],
+              [
+                -9250109.6098,
+                4902365.166699998
+              ],
+              [
+                -9248784.3209,
+                4902365.174400002
+              ],
+              [
+                -9247459.032,
+                4902365.181999996
+              ],
+              [
+                -9246133.7431,
+                4902365.1897
+              ],
+              [
+                -9244808.4542,
+                4902365.197300002
+              ],
+              [
+                -9243483.1653,
+                4902365.2048999965
+              ],
+              [
+                -9242157.8764,
+                4902365.2126
+              ],
+              [
+                -9240832.5875,
+                4902365.220200002
+              ],
+              [
+                -9239507.2986,
+                4902365.227899998
+              ],
+              [
+                -9239507.2939,
+                4900629.052900001
+              ],
+              [
+                -9239507.2893,
+                4898893.183200002
+              ],
+              [
+                -9239507.2846,
+                4897157.618500002
+              ],
+              [
+                -9239507.28,
+                4895422.3587
+              ],
+              [
+                -9239507.2754,
+                4893687.4036
+              ],
+              [
+                -9239507.2707,
+                4891952.752999999
+              ],
+              [
+                -9239507.2661,
+                4890218.4067
+              ],
+              [
+                -9239507.2615,
+                4888484.364600003
+              ],
+              [
+                -9239507.2568,
+                4886750.626400001
+              ],
+              [
+                -9239507.2522,
+                4885017.192000002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9254085.3307,
+                4865969.224100001
+              ],
+              [
+                -9255410.6152,
+                4865969.207199998
+              ],
+              [
+                -9256735.8997,
+                4865969.190200001
+              ],
+              [
+                -9258061.1841,
+                4865969.173199996
+              ],
+              [
+                -9259386.4686,
+                4865969.156199999
+              ],
+              [
+                -9260711.7531,
+                4865969.139200002
+              ],
+              [
+                -9262037.0376,
+                4865969.122299999
+              ],
+              [
+                -9263362.3221,
+                4865969.105300002
+              ],
+              [
+                -9264687.6066,
+                4865969.088299997
+              ],
+              [
+                -9266012.8911,
+                4865969.0713
+              ],
+              [
+                -9267338.1756,
+                4865969.054399997
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 123434,
+          "Name": "Ohio_attributes_table; OID=3120",
+          "MinPS": 0,
+          "MaxPS": 76.705,
+          "LowPS": 2.6376847803160395,
+          "HighPS": 10.550739121264158,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9253422.77274996,
+          "CenterY": 4884167.200203443,
+          "ZOrder": 10,
+          "Scan_Id": 224931,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 53570,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5320854",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/62500/OH_Dublin_224931_1903_62500_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/62500/OH_Dublin_224931_1903_62500_tn.jpg",
+          "File_name": "OH_Dublin_224931_1903_62500.tif",
+          "State": "OH",
+          "Year": 1903,
+          "Scan_File_Name": "OH_Dublin_224931_1903_62500.tif",
+          "Map_Name": "Dublin",
+          "DateCurrent": 1903,
+          "Date_On_Map": 1903,
+          "Map_Scale": 62500,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "N",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1939,
+          "Aerial_Photo_Year": null,
+          "Field_Check_Year": null,
+          "Edit_Year": null,
+          "Survey_Year": 1901,
+          "Datum": "NAD",
+          "Projection": "Polyconic",
+          "N_Lat": 40.25,
+          "S_Lat": 40,
+          "W_Long": -83.25,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1903,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Dublin_224931_1903_62500_geo.tif",
+          "Citation": "U.S. Geological Survey, Dublin [map], 1:62500, Topographic Quadrangle Map, Dublin, OH, 1939.",
+          "isDefault": 0,
+          "Shape_Length": 128453.87110337676,
+          "Shape_Area": 1012935462.9776437
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9267338.1756,
+                4865969.054399997
+              ],
+              [
+                -9267338.1846,
+                4867699.168499999
+              ],
+              [
+                -9267338.1937,
+                4869429.584399998
+              ],
+              [
+                -9267338.2027,
+                4871160.302299999
+              ],
+              [
+                -9267338.2118,
+                4872891.322300002
+              ],
+              [
+                -9267338.2208,
+                4874622.644699998
+              ],
+              [
+                -9267338.2299,
+                4876354.2695999965
+              ],
+              [
+                -9267338.2389,
+                4878086.197099999
+              ],
+              [
+                -9267338.2479,
+                4879818.427599996
+              ],
+              [
+                -9267338.257,
+                4881550.961099997
+              ],
+              [
+                -9267338.266,
+                4883283.797799997
+              ],
+              [
+                -9267338.2751,
+                4885016.938000001
+              ],
+              [
+                -9267338.2841,
+                4886750.381700002
+              ],
+              [
+                -9267338.2932,
+                4888484.129299998
+              ],
+              [
+                -9267338.3022,
+                4890218.180799998
+              ],
+              [
+                -9267338.3112,
+                4891952.536399998
+              ],
+              [
+                -9267338.3203,
+                4893687.196400002
+              ],
+              [
+                -9267338.3293,
+                4895422.1608000025
+              ],
+              [
+                -9267338.3384,
+                4897157.43
+              ],
+              [
+                -9267338.3474,
+                4898893.004000001
+              ],
+              [
+                -9267338.3565,
+                4900628.883100003
+              ],
+              [
+                -9267338.3654,
+                4902365.067299999
+              ],
+              [
+                -9266013.0765,
+                4902365.075000003
+              ],
+              [
+                -9264687.7876,
+                4902365.0825999975
+              ],
+              [
+                -9263362.4987,
+                4902365.090300001
+              ],
+              [
+                -9262037.2098,
+                4902365.097900003
+              ],
+              [
+                -9260711.9209,
+                4902365.105599999
+              ],
+              [
+                -9259386.632,
+                4902365.113200001
+              ],
+              [
+                -9258061.3431,
+                4902365.120800003
+              ],
+              [
+                -9256736.0542,
+                4902365.1285
+              ],
+              [
+                -9255410.7653,
+                4902365.136100002
+              ],
+              [
+                -9254085.4764,
+                4902365.143799998
+              ],
+              [
+                -9252760.1875,
+                4902365.1514
+              ],
+              [
+                -9251434.8986,
+                4902365.159100004
+              ],
+              [
+                -9250109.6098,
+                4902365.166699998
+              ],
+              [
+                -9248784.3209,
+                4902365.174400002
+              ],
+              [
+                -9247459.032,
+                4902365.181999996
+              ],
+              [
+                -9246133.7431,
+                4902365.1897
+              ],
+              [
+                -9244808.4542,
+                4902365.197300002
+              ],
+              [
+                -9243483.1653,
+                4902365.2048999965
+              ],
+              [
+                -9242157.8764,
+                4902365.2126
+              ],
+              [
+                -9240832.5875,
+                4902365.220200002
+              ],
+              [
+                -9239507.2986,
+                4902365.227899998
+              ],
+              [
+                -9239507.2939,
+                4900629.052900001
+              ],
+              [
+                -9239507.2893,
+                4898893.183200002
+              ],
+              [
+                -9239507.2846,
+                4897157.618500002
+              ],
+              [
+                -9239507.28,
+                4895422.3587
+              ],
+              [
+                -9239507.2754,
+                4893687.4036
+              ],
+              [
+                -9239507.2707,
+                4891952.752999999
+              ],
+              [
+                -9239507.2661,
+                4890218.4067
+              ],
+              [
+                -9239507.2615,
+                4888484.364600003
+              ],
+              [
+                -9239507.2568,
+                4886750.626400001
+              ],
+              [
+                -9239507.2522,
+                4885017.192000002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9254085.3307,
+                4865969.224100001
+              ],
+              [
+                -9255410.6152,
+                4865969.207199998
+              ],
+              [
+                -9256735.8997,
+                4865969.190200001
+              ],
+              [
+                -9258061.1841,
+                4865969.173199996
+              ],
+              [
+                -9259386.4686,
+                4865969.156199999
+              ],
+              [
+                -9260711.7531,
+                4865969.139200002
+              ],
+              [
+                -9262037.0376,
+                4865969.122299999
+              ],
+              [
+                -9263362.3221,
+                4865969.105300002
+              ],
+              [
+                -9264687.6066,
+                4865969.088299997
+              ],
+              [
+                -9266012.8911,
+                4865969.0713
+              ],
+              [
+                -9267338.1756,
+                4865969.054399997
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122286,
+          "Name": "Ohio_attributes_table; OID=1950",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.01577092790522,
+          "HighPS": 8.12616742324176,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 227335,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318554",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_227335_1955_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_227335_1955_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_227335_1955_24000.tif",
+          "State": "OH",
+          "Year": 1955,
+          "Scan_File_Name": "OH_Northwest Columbus_227335_1955_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1955,
+          "Date_On_Map": 1955,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1963,
+          "Aerial_Photo_Year": 1953,
+          "Field_Check_Year": 1955,
+          "Edit_Year": null,
+          "Survey_Year": null,
+          "Datum": "NAD27",
+          "Projection": "Polyconic",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1955,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227335_1955_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1963.",
+          "isDefault": 1,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122287,
+          "Name": "Ohio_attributes_table; OID=1951",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.0129004447468568,
+          "HighPS": 8.103203557974854,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 227334,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318552",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_227334_1955_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_227334_1955_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_227334_1955_24000.tif",
+          "State": "OH",
+          "Year": 1955,
+          "Scan_File_Name": "OH_Northwest Columbus_227334_1955_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1955,
+          "Date_On_Map": 1955,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1956,
+          "Aerial_Photo_Year": 1953,
+          "Field_Check_Year": 1955,
+          "Edit_Year": null,
+          "Survey_Year": null,
+          "Datum": "NAD27",
+          "Projection": "Polyconic",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1955,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227334_1955_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1956.",
+          "isDefault": 0,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122283,
+          "Name": "Ohio_attributes_table; OID=1947",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.013030945521285,
+          "HighPS": 8.10424756417028,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 227338,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318560",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_227338_1965_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_227338_1965_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_227338_1965_24000.tif",
+          "State": "OH",
+          "Year": 1965,
+          "Scan_File_Name": "OH_Northwest Columbus_227338_1965_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1982,
+          "Date_On_Map": 1965,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": 1982,
+          "Imprint_Year": 1983,
+          "Aerial_Photo_Year": 1980,
+          "Field_Check_Year": 1955,
+          "Edit_Year": 1982,
+          "Survey_Year": null,
+          "Datum": "NAD27",
+          "Projection": "Polyconic",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": 1982,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1982,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227338_1965_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1983.",
+          "isDefault": 1,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122284,
+          "Name": "Ohio_attributes_table; OID=1948",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.0128987349860117,
+          "HighPS": 8.103189879888093,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 227337,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318558",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_227337_1965_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_227337_1965_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_227337_1965_24000.tif",
+          "State": "OH",
+          "Year": 1965,
+          "Scan_File_Name": "OH_Northwest Columbus_227337_1965_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1965,
+          "Date_On_Map": 1965,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1971,
+          "Aerial_Photo_Year": 1953,
+          "Field_Check_Year": 1955,
+          "Edit_Year": 1965,
+          "Survey_Year": null,
+          "Datum": "NAD27",
+          "Projection": "Polyconic",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1965,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227337_1965_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1971.",
+          "isDefault": 1,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122285,
+          "Name": "Ohio_attributes_table; OID=1949",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.0152703981703999,
+          "HighPS": 8.122163185363199,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 227336,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318556",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_227336_1965_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_227336_1965_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_227336_1965_24000.tif",
+          "State": "OH",
+          "Year": 1965,
+          "Scan_File_Name": "OH_Northwest Columbus_227336_1965_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1965,
+          "Date_On_Map": 1965,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1967,
+          "Aerial_Photo_Year": 1953,
+          "Field_Check_Year": 1955,
+          "Edit_Year": 1965,
+          "Survey_Year": null,
+          "Datum": "NAD27",
+          "Projection": "Polyconic",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1965,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227336_1965_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1967.",
+          "isDefault": 0,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122281,
+          "Name": "Ohio_attributes_table; OID=1945",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.034166755558187,
+          "HighPS": 8.273334044465496,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 226444,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318550",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_226444_1995_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_226444_1995_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_226444_1995_24000.tif",
+          "State": "OH",
+          "Year": 1995,
+          "Scan_File_Name": "OH_Northwest Columbus_226444_1995_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1995,
+          "Date_On_Map": 1995,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 2000,
+          "Aerial_Photo_Year": 1995,
+          "Field_Check_Year": null,
+          "Edit_Year": null,
+          "Survey_Year": null,
+          "Datum": "NAD83",
+          "Projection": "Universal Transverse Mercator",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1995,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_226444_1995_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 2000.",
+          "isDefault": 1,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 122282,
+          "Name": "Ohio_attributes_table; OID=1946",
+          "MinPS": 0,
+          "MaxPS": 39.675,
+          "LowPS": 1.0346995495332199,
+          "HighPS": 8.277596396265759,
+          "Category": 1,
+          "Tag": "Dataset",
+          "GroupName": "",
+          "ProductName": "",
+          "CenterX": -9246464.978069948,
+          "CenterY": 4875059.925373373,
+          "ZOrder": 5,
+          "Scan_Id": 226443,
+          "Pub_Usgs": "Y",
+          "Pub_Army_Corp_Eng": "N",
+          "Pub_Army_Map": "N",
+          "Pub_War_Dept": "N",
+          "Pub_Military_Other": "N",
+          "Pub_Forest_Serv": "N",
+          "Pub_Reclamation": "N",
+          "Pub_Bur_Land_Mgmt": "N",
+          "Pub_Natl_Park_Serv": "N",
+          "Pub_Indian_Affairs": "N",
+          "Pub_Epa": "N",
+          "Pub_Tenn_Valley_Auth": "N",
+          "Pub_Uscommerce": null,
+          "Scan_Contributor": null,
+          "Scanner_Resolution": 600,
+          "Mid_Long": null,
+          "dataset_id": null,
+          "SOrder": null,
+          "SLevelPS": null,
+          "Series": "HTMC",
+          "Version": "Historical",
+          "Cell_ID": 32549,
+          "Pub_US_Commerce": "N",
+          "Link_to_HTMC_Metadata": "n/a",
+          "Download_GeoPDF": "http://ims.er.usgs.gov/gda_services/download?item_id=5318548",
+          "View_FGDC_Metadata_XML": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/OH/24000/OH_Northwest%20Columbus_226443_1995_24000_geo.xml",
+          "View_Thumbnail_Image": "http://thor-f5.er.usgs.gov/ngtoc/metadata/htmc/thumbnails/OH/24000/OH_Northwest%20Columbus_226443_1995_24000_tn.jpg",
+          "File_name": "OH_Northwest Columbus_226443_1995_24000.tif",
+          "State": "OH",
+          "Year": 1995,
+          "Scan_File_Name": "OH_Northwest Columbus_226443_1995_24000.tif",
+          "Map_Name": "Northwest Columbus",
+          "DateCurrent": 1995,
+          "Date_On_Map": 1995,
+          "Map_Scale": 24000,
+          "Primary_State": "Ohio",
+          "Planimetric": "N",
+          "Shaded_Relief": "N",
+          "Orthophoto": "",
+          "Special_Map": "N",
+          "Special_Printing": "N",
+          "Advance": "N",
+          "Preliminary": "N",
+          "Provisional": "N",
+          "Interim": "N",
+          "Woodland_Tint": "Y",
+          "Visual_Version": null,
+          "Keywords": "",
+          "Map_Language": "English",
+          "Photo_Inspection": null,
+          "Photo_Revision": null,
+          "Imprint_Year": 1999,
+          "Aerial_Photo_Year": 1995,
+          "Field_Check_Year": null,
+          "Edit_Year": null,
+          "Survey_Year": null,
+          "Datum": "NAD83",
+          "Projection": "Universal Transverse Mercator",
+          "N_Lat": 40.125,
+          "S_Lat": 40,
+          "W_Long": -83.125,
+          "E_Long": -83,
+          "Visual_Version_Number": null,
+          "Photo_Inspection_Year": null,
+          "Photo_Revision_Year": null,
+          "Scale": null,
+          "Cell_Name": null,
+          "Primary_State_Name": null,
+          "DateCurren": 1995,
+          "DownloadG": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_226443_1995_24000_geo.tif",
+          "Citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1999.",
+          "isDefault": 0,
+          "Shape_Length": 64193.40190194916,
+          "Shape_Area": 253000496.80039093
+        },
+        "geometry": {
+          "rings": [
+            [
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ],
+              [
+                -9253422.6918,
+                4866834.249600001
+              ],
+              [
+                -9253422.6953,
+                4867699.342100002
+              ],
+              [
+                -9253422.6987,
+                4868564.509999998
+              ],
+              [
+                -9253422.7021,
+                4869429.753300004
+              ],
+              [
+                -9253422.7055,
+                4870295.0722
+              ],
+              [
+                -9253422.7089,
+                4871160.466600001
+              ],
+              [
+                -9253422.7124,
+                4872025.936499998
+              ],
+              [
+                -9253422.7158,
+                4872891.482000001
+              ],
+              [
+                -9253422.7192,
+                4873757.103
+              ],
+              [
+                -9253422.7226,
+                4874622.799699999
+              ],
+              [
+                -9253422.726,
+                4875488.571900003
+              ],
+              [
+                -9253422.7294,
+                4876354.4199
+              ],
+              [
+                -9253422.7329,
+                4877220.343500003
+              ],
+              [
+                -9253422.7363,
+                4878086.342799999
+              ],
+              [
+                -9253422.7397,
+                4878952.417800002
+              ],
+              [
+                -9253422.7431,
+                4879818.568599999
+              ],
+              [
+                -9253422.7465,
+                4880684.7951000035
+              ],
+              [
+                -9253422.75,
+                4881551.097400002
+              ],
+              [
+                -9253422.7534,
+                4882417.4755000025
+              ],
+              [
+                -9253422.7568,
+                4883283.929499999
+              ],
+              [
+                -9253422.7602,
+                4884150.4592999965
+              ],
+              [
+                -9252760.1169,
+                4884150.465499997
+              ],
+              [
+                -9252097.4735,
+                4884150.471600004
+              ],
+              [
+                -9251434.8302,
+                4884150.477799997
+              ],
+              [
+                -9250772.1868,
+                4884150.483900003
+              ],
+              [
+                -9250109.5435,
+                4884150.490099996
+              ],
+              [
+                -9249446.9001,
+                4884150.496200003
+              ],
+              [
+                -9248784.2568,
+                4884150.502400003
+              ],
+              [
+                -9248121.6134,
+                4884150.508599997
+              ],
+              [
+                -9247458.9701,
+                4884150.514700003
+              ],
+              [
+                -9246796.3267,
+                4884150.520900004
+              ],
+              [
+                -9246133.6834,
+                4884150.527000003
+              ],
+              [
+                -9245471.04,
+                4884150.533200003
+              ],
+              [
+                -9244808.3967,
+                4884150.539399996
+              ],
+              [
+                -9244145.7533,
+                4884150.545500003
+              ],
+              [
+                -9243483.11,
+                4884150.551700003
+              ],
+              [
+                -9242820.4666,
+                4884150.557800002
+              ],
+              [
+                -9242157.8233,
+                4884150.564000003
+              ],
+              [
+                -9241495.1799,
+                4884150.570100002
+              ],
+              [
+                -9240832.5366,
+                4884150.576300003
+              ],
+              [
+                -9240169.8932,
+                4884150.582500003
+              ],
+              [
+                -9239507.2499,
+                4884150.588600002
+              ],
+              [
+                -9239507.2476,
+                4883284.0612
+              ],
+              [
+                -9239507.2453,
+                4882417.609499998
+              ],
+              [
+                -9239507.2429,
+                4881551.2337
+              ],
+              [
+                -9239507.2406,
+                4880684.933799997
+              ],
+              [
+                -9239507.2383,
+                4879818.709600002
+              ],
+              [
+                -9239507.236,
+                4878952.561099999
+              ],
+              [
+                -9239507.2337,
+                4878086.488499999
+              ],
+              [
+                -9239507.2314,
+                4877220.491499998
+              ],
+              [
+                -9239507.229,
+                4876354.570200004
+              ],
+              [
+                -9239507.2267,
+                4875488.724600002
+              ],
+              [
+                -9239507.2244,
+                4874622.954599999
+              ],
+              [
+                -9239507.2221,
+                4873757.260300003
+              ],
+              [
+                -9239507.2198,
+                4872891.641599998
+              ],
+              [
+                -9239507.2174,
+                4872026.098499998
+              ],
+              [
+                -9239507.2151,
+                4871160.630900003
+              ],
+              [
+                -9239507.2128,
+                4870295.238799997
+              ],
+              [
+                -9239507.2105,
+                4869429.9223000035
+              ],
+              [
+                -9239507.2082,
+                4868564.681299999
+              ],
+              [
+                -9239507.2059,
+                4867699.515699998
+              ],
+              [
+                -9239507.2035,
+                4866834.4256
+              ],
+              [
+                -9239507.2012,
+                4865969.410899997
+              ],
+              [
+                -9240169.8435,
+                4865969.402400002
+              ],
+              [
+                -9240832.4857,
+                4865969.3939
+              ],
+              [
+                -9241495.128,
+                4865969.385399997
+              ],
+              [
+                -9242157.7702,
+                4865969.376900002
+              ],
+              [
+                -9242820.4125,
+                4865969.3684
+              ],
+              [
+                -9243483.0547,
+                4865969.359999999
+              ],
+              [
+                -9244145.697,
+                4865969.351499997
+              ],
+              [
+                -9244808.3392,
+                4865969.343000002
+              ],
+              [
+                -9245470.9815,
+                4865969.3345
+              ],
+              [
+                -9246133.6237,
+                4865969.325999998
+              ],
+              [
+                -9246796.2659,
+                4865969.317500003
+              ],
+              [
+                -9247458.9082,
+                4865969.309
+              ],
+              [
+                -9248121.5504,
+                4865969.300499998
+              ],
+              [
+                -9248784.1927,
+                4865969.292000003
+              ],
+              [
+                -9249446.8349,
+                4865969.2836000025
+              ],
+              [
+                -9250109.4772,
+                4865969.2751
+              ],
+              [
+                -9250772.1194,
+                4865969.266599998
+              ],
+              [
+                -9251434.7617,
+                4865969.258100003
+              ],
+              [
+                -9252097.4039,
+                4865969.249600001
+              ],
+              [
+                -9252760.0462,
+                4865969.241099998
+              ],
+              [
+                -9253422.6884,
+                4865969.2326000035
+              ]
+            ]
+          ],
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        }
+      }
+    ]
+  }
+}

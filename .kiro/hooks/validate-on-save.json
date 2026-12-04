@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "validate-on-save",
+      "description": "Syntax-check Python, parse JSON, type-check TypeScript after a file is saved. Appends to .kiro/hooks/validate.log.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(py|json|ts|tsx)$",
+      "action": { "type": "command", "command": "python3 scripts/validate_on_save.py" },
+      "timeout": 120
+    }
+  ]
+}

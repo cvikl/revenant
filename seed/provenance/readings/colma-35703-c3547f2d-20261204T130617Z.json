@@ -1,0 +1,154 @@
+{
+  "prompt_version": "spike-1",
+  "prompt": "You are reading a crop of a historical USGS topographic map.\nReport only features that are visually supported in this image, in these classes:\n- quarry_gravel_pit: quarry or gravel pit (label or map symbol)\n- mine: mine (label or map symbol)\n- cemetery: cemetery (label or map symbol)\n- oil_gas_well: oil or gas well symbol or label\n\nRules:\n- Do not infer safety, contamination, current condition, or whether anything physically disappeared.\n- Do not report anything you cannot see in this image. If nothing qualifies, return an empty list.\n- \"label\" is the text exactly as printed on the map, character for character, or null if the detection has no visible text.\n- \"box\" is the normalized bounding box [x_min, y_min, x_max, y_max], values 0..1, origin top-left, of the visible evidence (the label text or symbol) you are citing. It is not the footprint of the real-world feature.\n- \"uncertainty\" is \"low\", \"medium\" or \"high\" (how unsure you are that this detection is correct), and \"uncertainty_reason\" is one short sentence.\n- Edges, legends and blank areas give no evidence. Do not guess.\n\nReturn JSON only, in this shape:\n{\"detections\": [{\"class\": \"<one of the classes>\", \"label\": \"<verbatim text or null>\", \"box\": [0.0, 0.0, 0.0, 0.0], \"uncertainty\": \"low|medium|high\", \"uncertainty_reason\": \"<short>\"}]}\n",
+  "model": "gemini-3.8-flash",
+  "image_path": "internal/research/evidence/colma-35703.png",
+  "image_sha256": "c3547f2dc8ef439d785604373dc98eb82496c7948b34ea91f59a1467ae5a27d5",
+  "started_utc": "2026-12-04T13:06:17Z",
+  "note": "Detections are model readings of this crop, not ground truth. Uncertainty is not calibrated accuracy. Empty means none reported.",
+  "http_status": 200,
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1421,
+    "candidatesTokenCount": 668,
+    "totalTokenCount": 5292,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1064
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 357
+      }
+    ],
+    "thoughtsTokenCount": 3203,
+    "serviceTier": "standard"
+  },
+  "response_text": "{\"detections\": [{\"class\": \"cemetery\", \"label\": \"WOODLAWN CEMETERY\", \"box\": [0.086, 0.276, 0.226, 0.382], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery label\"}, {\"class\": \"cemetery\", \"label\": \"Greenlawn Cem\", \"box\": [0.165, 0.378, 0.317, 0.538], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery abbreviation label\"}, {\"class\": \"cemetery\", \"label\": \"Italian Cemetery\", \"box\": [0.365, 0.158, 0.47, 0.278], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery label\"}, {\"class\": \"cemetery\", \"label\": \"Olivet Mem Park\", \"box\": [0.404, 0.22, 0.542, 0.374], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear memorial park (cemetery) label\"}, {\"class\": \"cemetery\", \"label\": \"Salem Cem\", \"box\": [0.435, 0.286, 0.537, 0.395], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery abbreviation label\"}, {\"class\": \"cemetery\", \"label\": \"Home of Peace Cemetery\", \"box\": [0.477, 0.295, 0.618, 0.457], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery label\"}, {\"class\": \"cemetery\", \"label\": \"Hills of Eternity Memorial Park\", \"box\": [0.552, 0.364, 0.698, 0.53], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear memorial park (cemetery) label\"}, {\"class\": \"cemetery\", \"label\": \"Serbian Cem\", \"box\": [0.665, 0.231, 0.742, 0.286], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery label with cross map symbol\"}, {\"class\": \"cemetery\", \"label\": \"CYPRESS LAWN\", \"box\": [0.35, 0.714, 0.552, 0.892], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery name and layout\"}, {\"class\": \"cemetery\", \"label\": \"HOLY CROSS CEMETERY\", \"box\": [0.676, 0.751, 0.99, 0.783], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Clear cemetery label\"}]}",
+  "detections": [
+    {
+      "class": "cemetery",
+      "label": "WOODLAWN CEMETERY",
+      "box": [
+        0.086,
+        0.276,
+        0.226,
+        0.382
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Greenlawn Cem",
+      "box": [
+        0.165,
+        0.378,
+        0.317,
+        0.538
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery abbreviation label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Italian Cemetery",
+      "box": [
+        0.365,
+        0.158,
+        0.47,
+        0.278
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Olivet Mem Park",
+      "box": [
+        0.404,
+        0.22,
+        0.542,
+        0.374
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear memorial park (cemetery) label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Salem Cem",
+      "box": [
+        0.435,
+        0.286,
+        0.537,
+        0.395
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery abbreviation label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Home of Peace Cemetery",
+      "box": [
+        0.477,
+        0.295,
+        0.618,
+        0.457
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Hills of Eternity Memorial Park",
+      "box": [
+        0.552,
+        0.364,
+        0.698,
+        0.53
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear memorial park (cemetery) label"
+    },
+    {
+      "class": "cemetery",
+      "label": "Serbian Cem",
+      "box": [
+        0.665,
+        0.231,
+        0.742,
+        0.286
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery label with cross map symbol"
+    },
+    {
+      "class": "cemetery",
+      "label": "CYPRESS LAWN",
+      "box": [
+        0.35,
+        0.714,
+        0.552,
+        0.892
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery name and layout"
+    },
+    {
+      "class": "cemetery",
+      "label": "HOLY CROSS CEMETERY",
+      "box": [
+        0.676,
+        0.751,
+        0.99,
+        0.783
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Clear cemetery label"
+    }
+  ],
+  "rejected": [],
+  "status": "ok",
+  "elapsed_seconds": 30.587
+}

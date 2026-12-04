@@ -1,0 +1,14 @@
+.env
+.env.*
+*.pem
+*.key
+secrets/
+node_modules/
+dist/
+.cache/
+__pycache__/
+*.pyc
+internal/
+release/
+submission/
+*.log

@@ -1,0 +1,1891 @@
+{
+  "generated_utc": "2026-12-04T13:25:57Z",
+  "coordinate_note": "Centers are approximate exploration centers, not geocoded addresses.",
+  "locations": [
+    {
+      "id": "lone-mountain",
+      "name": "Lone Mountain, San Francisco, CA",
+      "short": "Lone Mountain, CA",
+      "center": [
+        -122.449,
+        37.78
+      ],
+      "center_note": "Approximate exploration center, not a geocoded address.",
+      "editions": [
+        {
+          "objectid": 40920,
+          "scan_id": 298889,
+          "map_name": "San Francisco",
+          "state": "CA",
+          "scale": 62500,
+          "base_year": 1895,
+          "revision_year": null,
+          "imprint_year": 1895,
+          "bounds": {
+            "north": 38,
+            "south": 37.75,
+            "west": -122.5,
+            "east": -122.25
+          },
+          "effective_year": 1895,
+          "date_status": "ok",
+          "label": "1895 base",
+          "citation": "U.S. Geological Survey, San Francisco [map], 1:62500, Topographic Quadrangle Map, San Francisco, CA, 1895.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_298889_1895_62500_geo.tif",
+          "crop": {
+            "file": "lone-mountain-40920.png",
+            "url": "/api/seed/crop/lone-mountain-40920.png",
+            "sha256": "87bbef93c257aa250df8f8992e9c69c9a76d410dacae69475d4489c219adcb21",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13632650.46788428,
+              "ymin": 4547126.111310253,
+              "xmax": -13629270.188406833,
+              "ymax": 4549661.320918338
+            },
+            "corners": [
+              [
+                -122.46418278359594,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.77100000000003
+              ],
+              [
+                -122.46418278359594,
+                37.77100000000003
+              ]
+            ]
+          },
+          "crop_sha256": "87bbef93c257aa250df8f8992e9c69c9a76d410dacae69475d4489c219adcb21",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "cemetery",
+                "label": "Cemetery",
+                "box": [
+                  0.17,
+                  0.288,
+                  0.498,
+                  0.366
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear label for a cemetery."
+              },
+              {
+                "id": "d2",
+                "class": "cemetery",
+                "label": "Cemetery",
+                "box": [
+                  0.0,
+                  0.606,
+                  0.309,
+                  0.686
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear label for a cemetery."
+              },
+              {
+                "id": "d3",
+                "class": "cemetery",
+                "label": "Cem.",
+                "box": [
+                  0.526,
+                  0.507,
+                  0.704,
+                  0.577
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Standard abbreviation for cemetery."
+              },
+              {
+                "id": "d4",
+                "class": "cemetery",
+                "label": "Cem.",
+                "box": [
+                  0.342,
+                  0.74,
+                  0.52,
+                  0.814
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Standard abbreviation for cemetery."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:08:52Z",
+            "elapsed_seconds": 10.119,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 258,
+              "thoughts": 780,
+              "total": 2459
+            }
+          }
+        },
+        {
+          "objectid": 40910,
+          "scan_id": 301577,
+          "map_name": "San Francisco",
+          "state": "CA",
+          "scale": 62500,
+          "base_year": 1915,
+          "revision_year": null,
+          "imprint_year": 1947,
+          "bounds": {
+            "north": 38,
+            "south": 37.75,
+            "west": -122.5,
+            "east": -122.25
+          },
+          "effective_year": 1915,
+          "date_status": "ok",
+          "label": "1915 base",
+          "citation": "U.S. Geological Survey, San Francisco [map], 1:62500, Topographic Quadrangle Map, San Francisco, CA, 1947.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_301577_1915_62500_geo.tif",
+          "crop": {
+            "file": "lone-mountain-40910.png",
+            "url": "/api/seed/crop/lone-mountain-40910.png",
+            "sha256": "1852daf35a36094c89ebbea715bf53a4243b681e3ad64151ceb1f7d84249611f",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13632650.46788428,
+              "ymin": 4547126.111310253,
+              "xmax": -13629270.188406833,
+              "ymax": 4549661.320918338
+            },
+            "corners": [
+              [
+                -122.46418278359594,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.77100000000003
+              ],
+              [
+                -122.46418278359594,
+                37.77100000000003
+              ]
+            ]
+          },
+          "crop_sha256": "1852daf35a36094c89ebbea715bf53a4243b681e3ad64151ceb1f7d84249611f",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "cemetery",
+                "label": "CEMETERY",
+                "box": [
+                  0.288,
+                  0.289,
+                  0.528,
+                  0.34
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery label text."
+              },
+              {
+                "id": "d2",
+                "class": "cemetery",
+                "label": "CEM",
+                "box": [
+                  0.555,
+                  0.503,
+                  0.658,
+                  0.552
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Standard abbreviation for cemetery."
+              },
+              {
+                "id": "d3",
+                "class": "cemetery",
+                "label": "CEM",
+                "box": [
+                  0.176,
+                  0.606,
+                  0.284,
+                  0.657
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Standard abbreviation for cemetery."
+              },
+              {
+                "id": "d4",
+                "class": "cemetery",
+                "label": "CEM",
+                "box": [
+                  0.376,
+                  0.751,
+                  0.473,
+                  0.8
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Standard abbreviation for cemetery."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:09:02Z",
+            "elapsed_seconds": 12.557,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 256,
+              "thoughts": 977,
+              "total": 2654
+            }
+          }
+        },
+        {
+          "objectid": 35697,
+          "scan_id": 300059,
+          "map_name": "San Francisco North",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1947,
+          "revision_year": null,
+          "imprint_year": 1955,
+          "bounds": {
+            "north": 37.875,
+            "south": 37.75,
+            "west": -122.5,
+            "east": -122.375
+          },
+          "effective_year": 1947,
+          "date_status": "ok",
+          "label": "1947 base",
+          "citation": "U.S. Geological Survey, San Francisco North [map], 1:24000, Topographic Quadrangle Map, San Francisco North, CA, 1955.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20North_300059_1947_24000_geo.tif",
+          "crop": {
+            "file": "lone-mountain-35697.png",
+            "url": "/api/seed/crop/lone-mountain-35697.png",
+            "sha256": "1da7b60127f8bea1cd4779464dc089161ce1bd4f6d09e270cf5fda3c8d85a4f8",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13632650.46788428,
+              "ymin": 4547126.111310253,
+              "xmax": -13629270.188406833,
+              "ymax": 4549661.320918338
+            },
+            "corners": [
+              [
+                -122.46418278359594,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.77100000000003
+              ],
+              [
+                -122.46418278359594,
+                37.77100000000003
+              ]
+            ]
+          },
+          "crop_sha256": "1da7b60127f8bea1cd4779464dc089161ce1bd4f6d09e270cf5fda3c8d85a4f8",
+          "reading": {
+            "state": "no_supported_detection",
+            "detections": [],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:09:15Z",
+            "elapsed_seconds": 8.137,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 6,
+              "thoughts": 563,
+              "total": 1990
+            }
+          }
+        },
+        {
+          "objectid": 35694,
+          "scan_id": 300062,
+          "map_name": "San Francisco North",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1956,
+          "revision_year": null,
+          "imprint_year": 1964,
+          "bounds": {
+            "north": 37.875,
+            "south": 37.75,
+            "west": -122.5,
+            "east": -122.375
+          },
+          "effective_year": 1956,
+          "date_status": "ok",
+          "label": "1956 base",
+          "citation": "U.S. Geological Survey, San Francisco North [map], 1:24000, Topographic Quadrangle Map, San Francisco North, CA, 1964.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20North_300062_1956_24000_geo.tif",
+          "crop": {
+            "file": "lone-mountain-35694.png",
+            "url": "/api/seed/crop/lone-mountain-35694.png",
+            "sha256": "d652ae673d3485e5190f524dfb2594b8db449a340334cbca5e81f5be65361a64",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13632650.46788428,
+              "ymin": 4547126.111310253,
+              "xmax": -13629270.188406833,
+              "ymax": 4549661.320918338
+            },
+            "corners": [
+              [
+                -122.46418278359594,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.78900000000001
+              ],
+              [
+                -122.43381721640407,
+                37.77100000000003
+              ],
+              [
+                -122.46418278359594,
+                37.77100000000003
+              ]
+            ]
+          },
+          "crop_sha256": "d652ae673d3485e5190f524dfb2594b8db449a340334cbca5e81f5be65361a64",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "cemetery",
+                "label": "Columbarium",
+                "box": [
+                  0.235,
+                  0.436,
+                  0.372,
+                  0.463
+                ],
+                "uncertainty": "medium",
+                "uncertainty_reason": "A columbarium is a place for the storage of cinerary urns, which functions as a cemetery facility."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:09:23Z",
+            "elapsed_seconds": 14.042,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 88,
+              "thoughts": 966,
+              "total": 2475
+            }
+          }
+        }
+      ],
+      "paired_reviews": [
+        {
+          "earlier_objectid": 40920,
+          "detection_id": "d1",
+          "earlier_detection": {
+            "id": "d1",
+            "class": "cemetery",
+            "label": "Cemetery",
+            "box": [
+              0.17,
+              0.288,
+              0.498,
+              0.366
+            ],
+            "uncertainty": "low",
+            "uncertainty_reason": "Clear label for a cemetery."
+          },
+          "earlier_reading": {
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:08:52Z"
+          },
+          "scope": "Only the selected earlier feature is compared; other features of the same class may remain elsewhere in these crops.",
+          "origin": "saved",
+          "created_utc": "2026-12-04T13:25:16Z",
+          "checks": [
+            {
+              "status": "not_detected",
+              "earlier_label": "Cemetery",
+              "later_label": null,
+              "later_box": null,
+              "explanation": "The cemetery and its label shown in the earlier map are no longer depicted in the later map; the area now shows Roosevelt Junior High School, residential streets, and a reservoir.",
+              "limitation": "This comparison reflects only what is drawn on the maps and does not confirm the physical condition or removal of remains on the ground.",
+              "objectid": 35697,
+              "label": "1947 base",
+              "scan_id": 300059,
+              "effective_year": 1947,
+              "earlier_sha256": "87bbef93c257aa250df8f8992e9c69c9a76d410dacae69475d4489c219adcb21",
+              "later_sha256": "1da7b60127f8bea1cd4779464dc089161ce1bd4f6d09e270cf5fda3c8d85a4f8",
+              "finish_reason": "STOP",
+              "model": "gemini-3.8-flash",
+              "prompt_version": "revenant-compare-1",
+              "read_utc": "2026-12-04T13:24:59Z",
+              "elapsed_seconds": 8.62,
+              "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20North_300059_1947_24000_geo.tif",
+              "coverage_note": null
+            },
+            {
+              "status": "not_detected",
+              "earlier_label": "Cemetery",
+              "later_label": null,
+              "later_box": null,
+              "explanation": "The cemetery and its label shown north of Lone Mountain in the earlier map are no longer depicted in the later map, which shows the area developed with a street grid, schools (Roosevelt Jr HS and Geary Sch), and urban tint.",
+              "limitation": "This comparison reflects only the cartographic features printed on the two historical map editions and does not determine physical ground conditions.",
+              "objectid": 35694,
+              "label": "1956 base",
+              "scan_id": 300062,
+              "effective_year": 1956,
+              "earlier_sha256": "87bbef93c257aa250df8f8992e9c69c9a76d410dacae69475d4489c219adcb21",
+              "later_sha256": "d652ae673d3485e5190f524dfb2594b8db449a340334cbca5e81f5be65361a64",
+              "finish_reason": "STOP",
+              "model": "gemini-3.8-flash",
+              "prompt_version": "revenant-compare-1",
+              "read_utc": "2026-12-04T13:25:07Z",
+              "elapsed_seconds": 8.27,
+              "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20North_300062_1956_24000_geo.tif",
+              "coverage_note": null
+            }
+          ],
+          "summary": {
+            "state": "candidate_vanished",
+            "negative_editions": 2,
+            "reason": "Not depicted in two distinct later map editions after the last positive review. A map-change candidate, not proof of physical disappearance."
+          }
+        }
+      ]
+    },
+    {
+      "id": "niles",
+      "name": "Niles / Alameda Creek map area, Fremont, CA",
+      "short": "Niles, CA",
+      "center": [
+        -121.976,
+        37.577
+      ],
+      "center_note": "Approximate exploration center, not a geocoded address.",
+      "editions": [
+        {
+          "objectid": 34220,
+          "scan_id": 293546,
+          "map_name": "Niles",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1953,
+          "revision_year": null,
+          "imprint_year": 1955,
+          "bounds": {
+            "north": 37.625,
+            "south": 37.5,
+            "west": -122,
+            "east": -121.875
+          },
+          "effective_year": 1953,
+          "date_status": "ok",
+          "label": "1953 base",
+          "citation": "U.S. Geological Survey, Niles [map], 1:24000, Topographic Quadrangle Map, Niles, CA, 1955.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293546_1953_24000_geo.tif",
+          "crop": {
+            "file": "quarry-lakes-34220.png",
+            "url": "/api/seed/crop/quarry-lakes-34220.png",
+            "sha256": "1bcf257c199c6e37409760d544fb7c053e63dcd3241e7fbc6149e9ce5cc0b3ab",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13579991.730436832,
+              "ymin": 4518577.172578425,
+              "xmax": -13576620.687563842,
+              "ymax": 4521105.454733167
+            },
+            "corners": [
+              [
+                -121.99114129668115,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.56800000000001
+              ],
+              [
+                -121.99114129668115,
+                37.56800000000001
+              ]
+            ]
+          },
+          "crop_sha256": "1bcf257c199c6e37409760d544fb7c053e63dcd3241e7fbc6149e9ce5cc0b3ab",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "quarry_gravel_pit",
+                "label": "Gravel Pit",
+                "box": [
+                  0.062,
+                  0.155,
+                  0.183,
+                  0.201
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear label and crossed picks symbol."
+              },
+              {
+                "id": "d2",
+                "class": "quarry_gravel_pit",
+                "label": "Gravel Pits",
+                "box": [
+                  0.276,
+                  0.741,
+                  0.38,
+                  0.772
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear label adjacent to pit ponds along the creek."
+              },
+              {
+                "id": "d3",
+                "class": "quarry_gravel_pit",
+                "label": null,
+                "box": [
+                  0.199,
+                  0.927,
+                  0.226,
+                  0.96
+                ],
+                "uncertainty": "medium",
+                "uncertainty_reason": "Crossed pickaxes symbol representing a quarry or pit without a direct label."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:01:36Z",
+            "elapsed_seconds": 16.025,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 228,
+              "thoughts": 1135,
+              "total": 2784
+            }
+          }
+        },
+        {
+          "objectid": 34218,
+          "scan_id": 293548,
+          "map_name": "Niles",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1961,
+          "revision_year": null,
+          "imprint_year": 1966,
+          "bounds": {
+            "north": 37.625,
+            "south": 37.5,
+            "west": -122,
+            "east": -121.875
+          },
+          "effective_year": 1961,
+          "date_status": "ok",
+          "label": "1961 base",
+          "citation": "U.S. Geological Survey, Niles [map], 1:24000, Topographic Quadrangle Map, Niles, CA, 1966.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293548_1961_24000_geo.tif",
+          "crop": {
+            "file": "quarry-lakes-34218.png",
+            "url": "/api/seed/crop/quarry-lakes-34218.png",
+            "sha256": "c5e3cb99129bade69e5c8bf01ab79fb8bce3a988c0acd31114ac2554297fa4a8",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13579991.730436832,
+              "ymin": 4518577.172578425,
+              "xmax": -13576620.687563842,
+              "ymax": 4521105.454733167
+            },
+            "corners": [
+              [
+                -121.99114129668115,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.56800000000001
+              ],
+              [
+                -121.99114129668115,
+                37.56800000000001
+              ]
+            ]
+          },
+          "crop_sha256": "c5e3cb99129bade69e5c8bf01ab79fb8bce3a988c0acd31114ac2554297fa4a8",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "quarry_gravel_pit",
+                "label": "Gravel Pits",
+                "box": [
+                  0.0,
+                  0.144,
+                  0.103,
+                  0.178
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear text label for gravel pits."
+              },
+              {
+                "id": "d2",
+                "class": "quarry_gravel_pit",
+                "label": null,
+                "box": [
+                  0.064,
+                  0.176,
+                  0.082,
+                  0.198
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Standard crossed-picks map symbol for a gravel pit or quarry."
+              },
+              {
+                "id": "d3",
+                "class": "quarry_gravel_pit",
+                "label": "GRAVEL PITS",
+                "box": [
+                  0.244,
+                  0.852,
+                  0.395,
+                  0.88
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear text label for gravel pits."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:03:54Z",
+            "elapsed_seconds": 16.718,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 223,
+              "thoughts": 1533,
+              "total": 3177
+            }
+          }
+        },
+        {
+          "objectid": 34216,
+          "scan_id": 293550,
+          "map_name": "Niles",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1961,
+          "revision_year": 1973,
+          "imprint_year": 1975,
+          "bounds": {
+            "north": 37.625,
+            "south": 37.5,
+            "west": -122,
+            "east": -121.875
+          },
+          "effective_year": 1973,
+          "date_status": "ok",
+          "label": "1961 base · 1973 photorevision",
+          "citation": "U.S. Geological Survey, Niles [map], 1:24000, Topographic Quadrangle Map, Niles, CA, 1975.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293550_1961_24000_geo.tif",
+          "crop": {
+            "file": "quarry-lakes-34216.png",
+            "url": "/api/seed/crop/quarry-lakes-34216.png",
+            "sha256": "52ef67a1c4f0895f62b557bcc6c24b16989d0c4c37ad96c265df21ee9f395e5d",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13579991.730436832,
+              "ymin": 4518577.172578425,
+              "xmax": -13576620.687563842,
+              "ymax": 4521105.454733167
+            },
+            "corners": [
+              [
+                -121.99114129668115,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.56800000000001
+              ],
+              [
+                -121.99114129668115,
+                37.56800000000001
+              ]
+            ]
+          },
+          "crop_sha256": "52ef67a1c4f0895f62b557bcc6c24b16989d0c4c37ad96c265df21ee9f395e5d",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "quarry_gravel_pit",
+                "label": "Gravel Pits",
+                "box": [
+                  0.0,
+                  0.147,
+                  0.103,
+                  0.176
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear text label for gravel pits accompanied by a symbol."
+              },
+              {
+                "id": "d2",
+                "class": "quarry_gravel_pit",
+                "label": null,
+                "box": [
+                  0.064,
+                  0.18,
+                  0.081,
+                  0.198
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Crossed-picks quarry/pit symbol below the Gravel Pits label."
+              },
+              {
+                "id": "d3",
+                "class": "quarry_gravel_pit",
+                "label": "GRAVEL PITS",
+                "box": [
+                  0.241,
+                  0.852,
+                  0.395,
+                  0.884
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear text label designating gravel pits along Alameda Creek."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:04:11Z",
+            "elapsed_seconds": 11.797,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 232,
+              "thoughts": 773,
+              "total": 2426
+            }
+          }
+        },
+        {
+          "objectid": 34214,
+          "scan_id": 293551,
+          "map_name": "Niles",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1961,
+          "revision_year": 1980,
+          "imprint_year": 1980,
+          "bounds": {
+            "north": 37.625,
+            "south": 37.5,
+            "west": -122,
+            "east": -121.875
+          },
+          "effective_year": 1980,
+          "date_status": "ok",
+          "label": "1961 base · 1980 photorevision",
+          "citation": "U.S. Geological Survey, Niles [map], 1:24000, Topographic Quadrangle Map, Niles, CA, 1980.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293551_1961_24000_geo.tif",
+          "crop": {
+            "file": "quarry-lakes-34214.png",
+            "url": "/api/seed/crop/quarry-lakes-34214.png",
+            "sha256": "cba16cecbd968ae138b2b002715b405718ddfda780f0ffed435d16ec85930e6f",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13579991.730436832,
+              "ymin": 4518577.172578425,
+              "xmax": -13576620.687563842,
+              "ymax": 4521105.454733167
+            },
+            "corners": [
+              [
+                -121.99114129668115,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.58600000000001
+              ],
+              [
+                -121.96085870331886,
+                37.56800000000001
+              ],
+              [
+                -121.99114129668115,
+                37.56800000000001
+              ]
+            ]
+          },
+          "crop_sha256": "cba16cecbd968ae138b2b002715b405718ddfda780f0ffed435d16ec85930e6f",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "quarry_gravel_pit",
+                "label": "Gravel Pits",
+                "box": [
+                  0.0,
+                  0.146,
+                  0.103,
+                  0.177
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear label identifying gravel pits."
+              },
+              {
+                "id": "d2",
+                "class": "quarry_gravel_pit",
+                "label": null,
+                "box": [
+                  0.063,
+                  0.178,
+                  0.081,
+                  0.198
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Crossed pickaxes symbol representing a gravel pit or open-cut quarry."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:01:52Z",
+            "elapsed_seconds": 13.52,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 192,
+              "thoughts": 1049,
+              "total": 2662
+            }
+          }
+        }
+      ],
+      "paired_reviews": [
+        {
+          "earlier_objectid": 34220,
+          "detection_id": "d2",
+          "earlier_detection": {
+            "id": "d2",
+            "class": "quarry_gravel_pit",
+            "label": "Gravel Pits",
+            "box": [
+              0.276,
+              0.741,
+              0.38,
+              0.772
+            ],
+            "uncertainty": "low",
+            "uncertainty_reason": "Clear label adjacent to pit ponds along the creek."
+          },
+          "earlier_reading": {
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:01:36Z"
+          },
+          "scope": "Only the selected earlier feature is compared; other features of the same class may remain elsewhere in these crops.",
+          "origin": "saved",
+          "created_utc": "2026-12-04T13:25:35Z",
+          "checks": [
+            {
+              "status": "depicted",
+              "earlier_label": "Gravel Pits",
+              "later_label": "GRAVEL PITS",
+              "later_box": [
+                0.241,
+                0.853,
+                0.395,
+                0.883
+              ],
+              "explanation": "The gravel pits feature along Alameda Creek remains depicted in the later map, with the printed label 'GRAVEL PITS' positioned slightly farther south within one of the water-filled excavation basins.",
+              "limitation": "This comparison indicates only what is depicted on the printed topographic map editions and does not reflect current operational status or physical conditions on the ground.",
+              "objectid": 34216,
+              "label": "1961 base · 1973 photorevision",
+              "scan_id": 293550,
+              "effective_year": 1973,
+              "earlier_sha256": "1bcf257c199c6e37409760d544fb7c053e63dcd3241e7fbc6149e9ce5cc0b3ab",
+              "later_sha256": "52ef67a1c4f0895f62b557bcc6c24b16989d0c4c37ad96c265df21ee9f395e5d",
+              "finish_reason": "STOP",
+              "model": "gemini-3.8-flash",
+              "prompt_version": "revenant-compare-1",
+              "read_utc": "2026-12-04T13:25:16Z",
+              "elapsed_seconds": 10.14,
+              "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293550_1961_24000_geo.tif",
+              "coverage_note": null
+            },
+            {
+              "status": "not_detected",
+              "earlier_label": "Gravel Pits",
+              "later_label": null,
+              "later_box": null,
+              "explanation": "The 'Gravel Pits' label and associated gravel pit depictions along Alameda Creek are no longer shown in the later map, where the area has been redrawn with revised watercourse and urban tint features.",
+              "limitation": "This comparison reflects only changes in cartographic representation between the two map editions and does not confirm physical ground conditions.",
+              "objectid": 34214,
+              "label": "1961 base · 1980 photorevision",
+              "scan_id": 293551,
+              "effective_year": 1980,
+              "earlier_sha256": "1bcf257c199c6e37409760d544fb7c053e63dcd3241e7fbc6149e9ce5cc0b3ab",
+              "later_sha256": "cba16cecbd968ae138b2b002715b405718ddfda780f0ffed435d16ec85930e6f",
+              "finish_reason": "STOP",
+              "model": "gemini-3.8-flash",
+              "prompt_version": "revenant-compare-1",
+              "read_utc": "2026-12-04T13:25:26Z",
+              "elapsed_seconds": 9.32,
+              "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Niles_293551_1961_24000_geo.tif",
+              "coverage_note": null
+            }
+          ],
+          "summary": {
+            "state": "insufficient_evidence",
+            "negative_editions": 1,
+            "reason": "Fewer than two distinct later non-detections. Do not flag as vanished."
+          }
+        }
+      ]
+    },
+    {
+      "id": "columbus",
+      "name": "Northwest Columbus / Quarry Trails area, OH",
+      "short": "Columbus, OH",
+      "center": [
+        -83.073,
+        40.003
+      ],
+      "center_note": "Approximate exploration center, not a geocoded address.",
+      "editions": [
+        {
+          "objectid": 122286,
+          "scan_id": 227335,
+          "map_name": "Northwest Columbus",
+          "state": "OH",
+          "scale": 24000,
+          "base_year": 1955,
+          "revision_year": null,
+          "imprint_year": 1963,
+          "bounds": {
+            "north": 40.125,
+            "south": 40,
+            "west": -83.125,
+            "east": -83
+          },
+          "effective_year": 1955,
+          "date_status": "ok",
+          "label": "1955 base",
+          "citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1963.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227335_1955_24000_geo.tif",
+          "crop": {
+            "file": "quarry-trails-122286.png",
+            "url": "/api/seed/crop/quarry-trails-122286.png",
+            "sha256": "94695302c7d0de4148fc5740aae013754fef7d7acb9c2e37b7c0266482a005b5",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -9249387.9426038,
+              "ymin": 4865070.414158202,
+              "xmax": -9245900.174735429,
+              "ymax": 4867686.24005948
+            },
+            "corners": [
+              [
+                -83.0886655759181,
+                40.012
+              ],
+              [
+                -83.0573344240819,
+                40.012
+              ],
+              [
+                -83.0573344240819,
+                39.99399999999999
+              ],
+              [
+                -83.0886655759181,
+                39.99399999999999
+              ]
+            ]
+          },
+          "crop_sha256": "94695302c7d0de4148fc5740aae013754fef7d7acb9c2e37b7c0266482a005b5",
+          "coverage_note": "The lower third of this crop is blank (sheet boundary). A reading of this crop cannot support claims about the whole window.",
+          "reading": {
+            "state": "no_supported_detection",
+            "detections": [],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:05:41Z",
+            "elapsed_seconds": 9.302,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 6,
+              "thoughts": 452,
+              "total": 1879
+            }
+          }
+        },
+        {
+          "objectid": 122284,
+          "scan_id": 227337,
+          "map_name": "Northwest Columbus",
+          "state": "OH",
+          "scale": 24000,
+          "base_year": 1965,
+          "revision_year": null,
+          "imprint_year": 1971,
+          "bounds": {
+            "north": 40.125,
+            "south": 40,
+            "west": -83.125,
+            "east": -83
+          },
+          "effective_year": 1965,
+          "date_status": "ok",
+          "label": "1965 base",
+          "citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 1971.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_227337_1965_24000_geo.tif",
+          "crop": {
+            "file": "quarry-trails-122284.png",
+            "url": "/api/seed/crop/quarry-trails-122284.png",
+            "sha256": "d2332b9d711039a6c3d252cfe6d229b666800c845763528ae458015a68788828",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -9249387.9426038,
+              "ymin": 4865070.414158202,
+              "xmax": -9245900.174735429,
+              "ymax": 4867686.24005948
+            },
+            "corners": [
+              [
+                -83.0886655759181,
+                40.012
+              ],
+              [
+                -83.0573344240819,
+                40.012
+              ],
+              [
+                -83.0573344240819,
+                39.99399999999999
+              ],
+              [
+                -83.0886655759181,
+                39.99399999999999
+              ]
+            ]
+          },
+          "crop_sha256": "d2332b9d711039a6c3d252cfe6d229b666800c845763528ae458015a68788828",
+          "coverage_note": "The crop crosses the source sheet boundary. Blank or clipped areas cannot support a non-detection.",
+          "reading": {
+            "state": "no_supported_detection",
+            "detections": [],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:05:51Z",
+            "elapsed_seconds": 11.648,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 6,
+              "thoughts": 670,
+              "total": 2097
+            }
+          }
+        },
+        {
+          "objectid": 122281,
+          "scan_id": 226444,
+          "map_name": "Northwest Columbus",
+          "state": "OH",
+          "scale": 24000,
+          "base_year": 1995,
+          "revision_year": null,
+          "imprint_year": 2000,
+          "bounds": {
+            "north": 40.125,
+            "south": 40,
+            "west": -83.125,
+            "east": -83
+          },
+          "effective_year": 1995,
+          "date_status": "ok",
+          "label": "1995 base",
+          "citation": "U.S. Geological Survey, Northwest Columbus [map], 1:24000, Topographic Quadrangle Map, Northwest Columbus, OH, 2000.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/OH/OH_Northwest%20Columbus_226444_1995_24000_geo.tif",
+          "crop": {
+            "file": "quarry-trails-122281.png",
+            "url": "/api/seed/crop/quarry-trails-122281.png",
+            "sha256": "500e66810085c7a52ec64e3776e17fc519454e7ce88584af7bba0d216d0f9c9d",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -9249387.9426038,
+              "ymin": 4865070.414158202,
+              "xmax": -9245900.174735429,
+              "ymax": 4867686.24005948
+            },
+            "corners": [
+              [
+                -83.0886655759181,
+                40.012
+              ],
+              [
+                -83.0573344240819,
+                40.012
+              ],
+              [
+                -83.0573344240819,
+                39.99399999999999
+              ],
+              [
+                -83.0886655759181,
+                39.99399999999999
+              ]
+            ]
+          },
+          "crop_sha256": "500e66810085c7a52ec64e3776e17fc519454e7ce88584af7bba0d216d0f9c9d",
+          "coverage_note": "The crop crosses the source sheet boundary. Blank or clipped areas cannot support a non-detection.",
+          "reading": {
+            "state": "no_supported_detection",
+            "detections": [],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:06:02Z",
+            "elapsed_seconds": 14.436,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 6,
+              "thoughts": 985,
+              "total": 2412
+            }
+          }
+        }
+      ],
+      "paired_reviews": []
+    },
+    {
+      "id": "colma",
+      "name": "Colma, CA",
+      "short": "Colma, CA",
+      "center": [
+        -122.456,
+        37.676
+      ],
+      "center_note": "Approximate exploration center, not a geocoded address.",
+      "editions": [
+        {
+          "objectid": 35706,
+          "scan_id": 300066,
+          "map_name": "San Francisco South",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1947,
+          "revision_year": null,
+          "imprint_year": 1955,
+          "bounds": {
+            "north": 37.75,
+            "south": 37.625,
+            "west": -122.5,
+            "east": -122.375
+          },
+          "effective_year": 1947,
+          "date_status": "ok",
+          "label": "1947 base",
+          "citation": "U.S. Geological Survey, San Francisco South [map], 1:24000, Topographic Quadrangle Map, San Francisco South, CA, 1955.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20South_300066_1947_24000_geo.tif",
+          "crop": {
+            "file": "colma-35706.png",
+            "url": "/api/seed/crop/colma-35706.png",
+            "sha256": "1ba322401f06bcad4857e64e32246e1d0b811850629af8f5e143d2c1bc00d79a",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13633427.332489254,
+              "ymin": 4532490.298945663,
+              "xmax": -13630051.796672963,
+              "ymax": 4535021.950807882
+            },
+            "corners": [
+              [
+                -122.47116147707933,
+                37.684999999999995
+              ],
+              [
+                -122.44083852292067,
+                37.684999999999995
+              ],
+              [
+                -122.44083852292067,
+                37.667000000000016
+              ],
+              [
+                -122.47116147707933,
+                37.667000000000016
+              ]
+            ]
+          },
+          "crop_sha256": "1ba322401f06bcad4857e64e32246e1d0b811850629af8f5e143d2c1bc00d79a",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "cemetery",
+                "label": "WOODLAWN CEM",
+                "box": [
+                  0.06,
+                  0.264,
+                  0.245,
+                  0.301
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label explicitly includes cemetery abbreviation CEM."
+              },
+              {
+                "id": "d2",
+                "class": "cemetery",
+                "label": "Italian Cem",
+                "box": [
+                  0.316,
+                  0.179,
+                  0.428,
+                  0.213
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+              },
+              {
+                "id": "d3",
+                "class": "cemetery",
+                "label": "Eternal Home",
+                "box": [
+                  0.4,
+                  0.215,
+                  0.517,
+                  0.327
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label for Eternal Home Cemetery in cemetery area."
+              },
+              {
+                "id": "d4",
+                "class": "cemetery",
+                "label": "Olivet Mem Park",
+                "box": [
+                  0.403,
+                  0.252,
+                  0.53,
+                  0.366
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label contains Mem Park abbreviation indicating a memorial park cemetery."
+              },
+              {
+                "id": "d5",
+                "class": "cemetery",
+                "label": "Salem Cem",
+                "box": [
+                  0.436,
+                  0.298,
+                  0.538,
+                  0.395
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+              },
+              {
+                "id": "d6",
+                "class": "cemetery",
+                "label": "Greenlawn Cem",
+                "box": [
+                  0.166,
+                  0.379,
+                  0.317,
+                  0.551
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+              },
+              {
+                "id": "d7",
+                "class": "cemetery",
+                "label": "Home of Peace Cem",
+                "box": [
+                  0.519,
+                  0.338,
+                  0.676,
+                  0.511
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+              },
+              {
+                "id": "d8",
+                "class": "cemetery",
+                "label": "HOLY CROSS",
+                "box": [
+                  0.722,
+                  0.733,
+                  0.918,
+                  0.763
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label identifying Holy Cross Cemetery with typical cemetery internal road pattern."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:03:25Z",
+            "elapsed_seconds": 28.617,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 548,
+              "thoughts": 3332,
+              "total": 5301
+            },
+            "earlier_attempts": [
+              {
+                "read_utc": "2026-12-04T13:02:06Z",
+                "state": "unresolved"
+              }
+            ]
+          }
+        },
+        {
+          "objectid": 35703,
+          "scan_id": 300069,
+          "map_name": "San Francisco South",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1956,
+          "revision_year": null,
+          "imprint_year": 1967,
+          "bounds": {
+            "north": 37.75,
+            "south": 37.625,
+            "west": -122.5,
+            "east": -122.375
+          },
+          "effective_year": 1956,
+          "date_status": "ok",
+          "label": "1956 base",
+          "citation": "U.S. Geological Survey, San Francisco South [map], 1:24000, Topographic Quadrangle Map, San Francisco South, CA, 1967.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20South_300069_1956_24000_geo.tif",
+          "crop": {
+            "file": "colma-35703.png",
+            "url": "/api/seed/crop/colma-35703.png",
+            "sha256": "c3547f2dc8ef439d785604373dc98eb82496c7948b34ea91f59a1467ae5a27d5",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13633427.332489254,
+              "ymin": 4532490.298945663,
+              "xmax": -13630051.796672963,
+              "ymax": 4535021.950807882
+            },
+            "corners": [
+              [
+                -122.47116147707933,
+                37.684999999999995
+              ],
+              [
+                -122.44083852292067,
+                37.684999999999995
+              ],
+              [
+                -122.44083852292067,
+                37.667000000000016
+              ],
+              [
+                -122.47116147707933,
+                37.667000000000016
+              ]
+            ]
+          },
+          "crop_sha256": "c3547f2dc8ef439d785604373dc98eb82496c7948b34ea91f59a1467ae5a27d5",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "cemetery",
+                "label": "WOODLAWN CEMETERY",
+                "box": [
+                  0.086,
+                  0.276,
+                  0.226,
+                  0.382
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery label"
+              },
+              {
+                "id": "d2",
+                "class": "cemetery",
+                "label": "Greenlawn Cem",
+                "box": [
+                  0.165,
+                  0.378,
+                  0.317,
+                  0.538
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery abbreviation label"
+              },
+              {
+                "id": "d3",
+                "class": "cemetery",
+                "label": "Italian Cemetery",
+                "box": [
+                  0.365,
+                  0.158,
+                  0.47,
+                  0.278
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery label"
+              },
+              {
+                "id": "d4",
+                "class": "cemetery",
+                "label": "Olivet Mem Park",
+                "box": [
+                  0.404,
+                  0.22,
+                  0.542,
+                  0.374
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear memorial park (cemetery) label"
+              },
+              {
+                "id": "d5",
+                "class": "cemetery",
+                "label": "Salem Cem",
+                "box": [
+                  0.435,
+                  0.286,
+                  0.537,
+                  0.395
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery abbreviation label"
+              },
+              {
+                "id": "d6",
+                "class": "cemetery",
+                "label": "Home of Peace Cemetery",
+                "box": [
+                  0.477,
+                  0.295,
+                  0.618,
+                  0.457
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery label"
+              },
+              {
+                "id": "d7",
+                "class": "cemetery",
+                "label": "Hills of Eternity Memorial Park",
+                "box": [
+                  0.552,
+                  0.364,
+                  0.698,
+                  0.53
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear memorial park (cemetery) label"
+              },
+              {
+                "id": "d8",
+                "class": "cemetery",
+                "label": "Serbian Cem",
+                "box": [
+                  0.665,
+                  0.231,
+                  0.742,
+                  0.286
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery label with cross map symbol"
+              },
+              {
+                "id": "d9",
+                "class": "cemetery",
+                "label": "CYPRESS LAWN",
+                "box": [
+                  0.35,
+                  0.714,
+                  0.552,
+                  0.892
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery name and layout"
+              },
+              {
+                "id": "d10",
+                "class": "cemetery",
+                "label": "HOLY CROSS CEMETERY",
+                "box": [
+                  0.676,
+                  0.751,
+                  0.99,
+                  0.783
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Clear cemetery label"
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:06:17Z",
+            "elapsed_seconds": 30.587,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 668,
+              "thoughts": 3203,
+              "total": 5292
+            }
+          }
+        },
+        {
+          "objectid": 35699,
+          "scan_id": 295007,
+          "map_name": "San Francisco South",
+          "state": "CA",
+          "scale": 24000,
+          "base_year": 1993,
+          "revision_year": null,
+          "imprint_year": 1997,
+          "bounds": {
+            "north": 37.75,
+            "south": 37.625,
+            "west": -122.5,
+            "east": -122.375
+          },
+          "effective_year": 1993,
+          "date_status": "ok",
+          "label": "1993 base",
+          "citation": "U.S. Geological Survey, San Francisco South [map], 1:24000, Topographic Quadrangle Map, San Francisco South, CA, 1997.",
+          "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco%20South_295007_1993_24000_geo.tif",
+          "crop": {
+            "file": "colma-35699.png",
+            "url": "/api/seed/crop/colma-35699.png",
+            "sha256": "332109c31f9c4498b1d027b81df3a589e407bf47e994bf8d832d2c2f0a3008ff",
+            "width": 1600,
+            "height": 1200,
+            "extent": {
+              "xmin": -13633427.332489254,
+              "ymin": 4532490.298945663,
+              "xmax": -13630051.796672963,
+              "ymax": 4535021.950807882
+            },
+            "corners": [
+              [
+                -122.47116147707933,
+                37.684999999999995
+              ],
+              [
+                -122.44083852292067,
+                37.684999999999995
+              ],
+              [
+                -122.44083852292067,
+                37.667000000000016
+              ],
+              [
+                -122.47116147707933,
+                37.667000000000016
+              ]
+            ]
+          },
+          "crop_sha256": "332109c31f9c4498b1d027b81df3a589e407bf47e994bf8d832d2c2f0a3008ff",
+          "reading": {
+            "state": "model_reading",
+            "detections": [
+              {
+                "id": "d1",
+                "class": "cemetery",
+                "label": "Woodlawn Cemetery",
+                "box": [
+                  0.103,
+                  0.201,
+                  0.218,
+                  0.266
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d2",
+                "class": "cemetery",
+                "label": "Greenlawn Cem",
+                "box": [
+                  0.09,
+                  0.458,
+                  0.198,
+                  0.518
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d3",
+                "class": "cemetery",
+                "label": "Italian Cemetery",
+                "box": [
+                  0.345,
+                  0.191,
+                  0.443,
+                  0.249
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d4",
+                "class": "cemetery",
+                "label": "Olivet Mem Park",
+                "box": [
+                  0.398,
+                  0.213,
+                  0.536,
+                  0.358
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d5",
+                "class": "cemetery",
+                "label": "Salem Cem",
+                "box": [
+                  0.435,
+                  0.28,
+                  0.528,
+                  0.39
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d6",
+                "class": "cemetery",
+                "label": "Home of Peace Cem",
+                "box": [
+                  0.508,
+                  0.342,
+                  0.636,
+                  0.486
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d7",
+                "class": "cemetery",
+                "label": "Hills of Eternity Memorial Park",
+                "box": [
+                  0.55,
+                  0.375,
+                  0.702,
+                  0.541
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d8",
+                "class": "cemetery",
+                "label": "Serbian Cemetery",
+                "box": [
+                  0.744,
+                  0.233,
+                  0.843,
+                  0.292
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d9",
+                "class": "cemetery",
+                "label": "Cyprus Lawn Cemetery",
+                "box": [
+                  0.643,
+                  0.485,
+                  0.774,
+                  0.543
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d10",
+                "class": "cemetery",
+                "label": "Holy Cross Cemetery",
+                "box": [
+                  0.763,
+                  0.728,
+                  0.97,
+                  0.763
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d11",
+                "class": "cemetery",
+                "label": "Cyprus Lawn Cemetery",
+                "box": [
+                  0.377,
+                  0.767,
+                  0.507,
+                  0.838
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d12",
+                "class": "cemetery",
+                "label": "Chinese Cemetery",
+                "box": [
+                  0.247,
+                  0.947,
+                  0.346,
+                  1.0
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible for cemetery."
+              },
+              {
+                "id": "d13",
+                "class": "quarry_gravel_pit",
+                "label": "Pit",
+                "box": [
+                  0.908,
+                  0.123,
+                  0.943,
+                  0.155
+                ],
+                "uncertainty": "low",
+                "uncertainty_reason": "Label clearly visible denoting a pit/quarry."
+              }
+            ],
+            "rejected": [],
+            "unresolved_reason": null,
+            "origin": "saved",
+            "model": "gemini-3.8-flash",
+            "prompt_version": "spike-1",
+            "read_utc": "2026-12-04T13:06:47Z",
+            "elapsed_seconds": 25.019,
+            "finish_reason": "STOP",
+            "usage": {
+              "prompt": 1421,
+              "output": 867,
+              "thoughts": 2178,
+              "total": 4466
+            }
+          }
+        }
+      ],
+      "paired_reviews": []
+    }
+  ]
+}

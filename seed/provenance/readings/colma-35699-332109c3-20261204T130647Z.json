@@ -1,0 +1,190 @@
+{
+  "prompt_version": "spike-1",
+  "prompt": "You are reading a crop of a historical USGS topographic map.\nReport only features that are visually supported in this image, in these classes:\n- quarry_gravel_pit: quarry or gravel pit (label or map symbol)\n- mine: mine (label or map symbol)\n- cemetery: cemetery (label or map symbol)\n- oil_gas_well: oil or gas well symbol or label\n\nRules:\n- Do not infer safety, contamination, current condition, or whether anything physically disappeared.\n- Do not report anything you cannot see in this image. If nothing qualifies, return an empty list.\n- \"label\" is the text exactly as printed on the map, character for character, or null if the detection has no visible text.\n- \"box\" is the normalized bounding box [x_min, y_min, x_max, y_max], values 0..1, origin top-left, of the visible evidence (the label text or symbol) you are citing. It is not the footprint of the real-world feature.\n- \"uncertainty\" is \"low\", \"medium\" or \"high\" (how unsure you are that this detection is correct), and \"uncertainty_reason\" is one short sentence.\n- Edges, legends and blank areas give no evidence. Do not guess.\n\nReturn JSON only, in this shape:\n{\"detections\": [{\"class\": \"<one of the classes>\", \"label\": \"<verbatim text or null>\", \"box\": [0.0, 0.0, 0.0, 0.0], \"uncertainty\": \"low|medium|high\", \"uncertainty_reason\": \"<short>\"}]}\n",
+  "model": "gemini-3.8-flash",
+  "image_path": "internal/research/evidence/colma-35699.png",
+  "image_sha256": "332109c31f9c4498b1d027b81df3a589e407bf47e994bf8d832d2c2f0a3008ff",
+  "started_utc": "2026-12-04T13:06:47Z",
+  "note": "Detections are model readings of this crop, not ground truth. Uncertainty is not calibrated accuracy. Empty means none reported.",
+  "http_status": 200,
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1421,
+    "candidatesTokenCount": 867,
+    "totalTokenCount": 4466,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1064
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 357
+      }
+    ],
+    "thoughtsTokenCount": 2178,
+    "serviceTier": "standard"
+  },
+  "response_text": "{\"detections\": [{\"class\": \"cemetery\", \"label\": \"Woodlawn Cemetery\", \"box\": [0.103, 0.201, 0.218, 0.266], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Greenlawn Cem\", \"box\": [0.09, 0.458, 0.198, 0.518], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Italian Cemetery\", \"box\": [0.345, 0.191, 0.443, 0.249], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Olivet Mem Park\", \"box\": [0.398, 0.213, 0.536, 0.358], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Salem Cem\", \"box\": [0.435, 0.28, 0.528, 0.39], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Home of Peace Cem\", \"box\": [0.508, 0.342, 0.636, 0.486], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Hills of Eternity Memorial Park\", \"box\": [0.55, 0.375, 0.702, 0.541], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Serbian Cemetery\", \"box\": [0.744, 0.233, 0.843, 0.292], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Cyprus Lawn Cemetery\", \"box\": [0.643, 0.485, 0.774, 0.543], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Holy Cross Cemetery\", \"box\": [0.763, 0.728, 0.97, 0.763], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Cyprus Lawn Cemetery\", \"box\": [0.377, 0.767, 0.507, 0.838], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Chinese Cemetery\", \"box\": [0.247, 0.947, 0.346, 1.0], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible for cemetery.\"}, {\"class\": \"quarry_gravel_pit\", \"label\": \"Pit\", \"box\": [0.908, 0.123, 0.943, 0.155], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label clearly visible denoting a pit/quarry.\"}]}",
+  "detections": [
+    {
+      "class": "cemetery",
+      "label": "Woodlawn Cemetery",
+      "box": [
+        0.103,
+        0.201,
+        0.218,
+        0.266
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Greenlawn Cem",
+      "box": [
+        0.09,
+        0.458,
+        0.198,
+        0.518
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Italian Cemetery",
+      "box": [
+        0.345,
+        0.191,
+        0.443,
+        0.249
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Olivet Mem Park",
+      "box": [
+        0.398,
+        0.213,
+        0.536,
+        0.358
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Salem Cem",
+      "box": [
+        0.435,
+        0.28,
+        0.528,
+        0.39
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Home of Peace Cem",
+      "box": [
+        0.508,
+        0.342,
+        0.636,
+        0.486
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Hills of Eternity Memorial Park",
+      "box": [
+        0.55,
+        0.375,
+        0.702,
+        0.541
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Serbian Cemetery",
+      "box": [
+        0.744,
+        0.233,
+        0.843,
+        0.292
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Cyprus Lawn Cemetery",
+      "box": [
+        0.643,
+        0.485,
+        0.774,
+        0.543
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Holy Cross Cemetery",
+      "box": [
+        0.763,
+        0.728,
+        0.97,
+        0.763
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Cyprus Lawn Cemetery",
+      "box": [
+        0.377,
+        0.767,
+        0.507,
+        0.838
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Chinese Cemetery",
+      "box": [
+        0.247,
+        0.947,
+        0.346,
+        1.0
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible for cemetery."
+    },
+    {
+      "class": "quarry_gravel_pit",
+      "label": "Pit",
+      "box": [
+        0.908,
+        0.123,
+        0.943,
+        0.155
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label clearly visible denoting a pit/quarry."
+    }
+  ],
+  "rejected": [],
+  "status": "ok",
+  "elapsed_seconds": 25.019
+}

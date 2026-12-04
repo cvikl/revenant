@@ -1,0 +1,21 @@
+{
+  "export_url": "https://historical1.arcgis.com/arcgis/rest/services/USGS_Historical_Topographic_Maps/ImageServer/exportImage?f=json&bbox=-122.461%2C37.771%2C-122.437%2C37.789&bboxSR=4326&imageSR=3857&size=1600%2C1200&format=png&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B40910%5D%7D",
+  "response": {
+    "href": "https://historical1.arcgis.com/arcgis/rest/directories/arcgisoutput/USGS_Historical_Topographic_Maps_ImageServer/_ags_2fc6759a_069d_48d9_b340_4388b2a72df5.png",
+    "width": 1600,
+    "height": 1200,
+    "extent": {
+      "xmin": -13632650.46788428,
+      "ymin": 4547126.111310253,
+      "xmax": -13629270.188406833,
+      "ymax": 4549661.320918338,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857
+      }
+    },
+    "scale": 0
+  },
+  "sha256": "1852daf35a36094c89ebbea715bf53a4243b681e3ad64151ceb1f7d84249611f",
+  "bytes": 2042629
+}

@@ -1,0 +1,130 @@
+{
+  "prompt_version": "spike-1",
+  "prompt": "You are reading a crop of a historical USGS topographic map.\nReport only features that are visually supported in this image, in these classes:\n- quarry_gravel_pit: quarry or gravel pit (label or map symbol)\n- mine: mine (label or map symbol)\n- cemetery: cemetery (label or map symbol)\n- oil_gas_well: oil or gas well symbol or label\n\nRules:\n- Do not infer safety, contamination, current condition, or whether anything physically disappeared.\n- Do not report anything you cannot see in this image. If nothing qualifies, return an empty list.\n- \"label\" is the text exactly as printed on the map, character for character, or null if the detection has no visible text.\n- \"box\" is the normalized bounding box [x_min, y_min, x_max, y_max], values 0..1, origin top-left, of the visible evidence (the label text or symbol) you are citing. It is not the footprint of the real-world feature.\n- \"uncertainty\" is \"low\", \"medium\" or \"high\" (how unsure you are that this detection is correct), and \"uncertainty_reason\" is one short sentence.\n- Edges, legends and blank areas give no evidence. Do not guess.\n\nReturn JSON only, in this shape:\n{\"detections\": [{\"class\": \"<one of the classes>\", \"label\": \"<verbatim text or null>\", \"box\": [0.0, 0.0, 0.0, 0.0], \"uncertainty\": \"low|medium|high\", \"uncertainty_reason\": \"<short>\"}]}\n",
+  "model": "gemini-3.8-flash",
+  "image_path": "internal/research/evidence/colma-35706.png",
+  "image_sha256": "1ba322401f06bcad4857e64e32246e1d0b811850629af8f5e143d2c1bc00d79a",
+  "started_utc": "2026-12-04T13:03:25Z",
+  "note": "Detections are model readings of this crop, not ground truth. Uncertainty is not calibrated accuracy. Empty means none reported.",
+  "http_status": 200,
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1421,
+    "candidatesTokenCount": 548,
+    "totalTokenCount": 5301,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1064
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 357
+      }
+    ],
+    "thoughtsTokenCount": 3332,
+    "serviceTier": "standard"
+  },
+  "response_text": "{\"detections\": [{\"class\": \"cemetery\", \"label\": \"WOODLAWN CEM\", \"box\": [0.06, 0.264, 0.245, 0.301], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label explicitly includes cemetery abbreviation CEM.\"}, {\"class\": \"cemetery\", \"label\": \"Italian Cem\", \"box\": [0.316, 0.179, 0.428, 0.213], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label explicitly includes cemetery abbreviation Cem.\"}, {\"class\": \"cemetery\", \"label\": \"Eternal Home\", \"box\": [0.4, 0.215, 0.517, 0.327], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label for Eternal Home Cemetery in cemetery area.\"}, {\"class\": \"cemetery\", \"label\": \"Olivet Mem Park\", \"box\": [0.403, 0.252, 0.53, 0.366], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label contains Mem Park abbreviation indicating a memorial park cemetery.\"}, {\"class\": \"cemetery\", \"label\": \"Salem Cem\", \"box\": [0.436, 0.298, 0.538, 0.395], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label explicitly includes cemetery abbreviation Cem.\"}, {\"class\": \"cemetery\", \"label\": \"Greenlawn Cem\", \"box\": [0.166, 0.379, 0.317, 0.551], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label explicitly includes cemetery abbreviation Cem.\"}, {\"class\": \"cemetery\", \"label\": \"Home of Peace Cem\", \"box\": [0.519, 0.338, 0.676, 0.511], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label explicitly includes cemetery abbreviation Cem.\"}, {\"class\": \"cemetery\", \"label\": \"HOLY CROSS\", \"box\": [0.722, 0.733, 0.918, 0.763], \"uncertainty\": \"low\", \"uncertainty_reason\": \"Label identifying Holy Cross Cemetery with typical cemetery internal road pattern.\"}]}",
+  "detections": [
+    {
+      "class": "cemetery",
+      "label": "WOODLAWN CEM",
+      "box": [
+        0.06,
+        0.264,
+        0.245,
+        0.301
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label explicitly includes cemetery abbreviation CEM."
+    },
+    {
+      "class": "cemetery",
+      "label": "Italian Cem",
+      "box": [
+        0.316,
+        0.179,
+        0.428,
+        0.213
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+    },
+    {
+      "class": "cemetery",
+      "label": "Eternal Home",
+      "box": [
+        0.4,
+        0.215,
+        0.517,
+        0.327
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label for Eternal Home Cemetery in cemetery area."
+    },
+    {
+      "class": "cemetery",
+      "label": "Olivet Mem Park",
+      "box": [
+        0.403,
+        0.252,
+        0.53,
+        0.366
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label contains Mem Park abbreviation indicating a memorial park cemetery."
+    },
+    {
+      "class": "cemetery",
+      "label": "Salem Cem",
+      "box": [
+        0.436,
+        0.298,
+        0.538,
+        0.395
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+    },
+    {
+      "class": "cemetery",
+      "label": "Greenlawn Cem",
+      "box": [
+        0.166,
+        0.379,
+        0.317,
+        0.551
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+    },
+    {
+      "class": "cemetery",
+      "label": "Home of Peace Cem",
+      "box": [
+        0.519,
+        0.338,
+        0.676,
+        0.511
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label explicitly includes cemetery abbreviation Cem."
+    },
+    {
+      "class": "cemetery",
+      "label": "HOLY CROSS",
+      "box": [
+        0.722,
+        0.733,
+        0.918,
+        0.763
+      ],
+      "uncertainty": "low",
+      "uncertainty_reason": "Label identifying Holy Cross Cemetery with typical cemetery internal road pattern."
+    }
+  ],
+  "rejected": [],
+  "status": "ok",
+  "elapsed_seconds": 28.617
+}
