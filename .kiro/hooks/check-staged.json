@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "check-staged",
+      "description": "Before any execute_bash tool call, run scripts/check_staged.py on the git index. Exit 1 or 2 blocks the call and returns the findings to the agent. Reads staged blobs inside this repository only.",
+      "trigger": "PreToolUse",
+      "matcher": "^execute_bash$",
+      "action": { "type": "command", "command": "python3 scripts/check_staged.py 1>&2" },
+      "timeout": 60
+    }
+  ]
+}

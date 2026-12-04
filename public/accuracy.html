@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accuracy method · Revenant</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #15171a;
+      --panel: #1d2024;
+      --line: #34383e;
+      --text: #e8e3d8;
+      --dim: #a6a196;
+      --sepia: #c9b48a;
+      --green: #4be39a;
+      --warn: #e0b45a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+    a { color: var(--sepia); }
+    a:hover { color: var(--text); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    code { background: var(--panel); padding: 1px 4px; border-radius: 3px; font-size: 0.92em; }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+    .back { display: inline-block; font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; background: var(--panel); }
+    .back:hover { border-color: var(--sepia); }
+
+    header { margin: 22px 0 18px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .logo { font-family: var(--serif); font-weight: 500; font-size: 26px; letter-spacing: 0.02em; color: var(--sepia); margin: 0; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 4px 0 0; }
+    h2 { font-family: var(--serif); font-weight: 500; font-size: 18px; color: var(--sepia); margin: 28px 0 6px; }
+    p { margin: 8px 0; }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin: 4px 0; }
+
+    .status { background: var(--panel); border: 1px solid var(--warn); border-left-width: 4px; border-radius: 6px; padding: 12px 14px; }
+    .status strong { color: var(--warn); font-weight: 600; }
+    .status p { margin: 4px 0; }
+
+    .term { color: var(--dim); }
+    .rule { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+    .rule h3 { font-size: 14px; margin: 0 0 4px; font-weight: 600; }
+    .rule p { margin: 4px 0; color: var(--dim); font-size: 14px; }
+
+    .sources { color: var(--dim); font-size: 14px; }
+    footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--dim); font-size: 13px; }
+
+    @media (max-width: 400px) {
+      .wrap { padding: 14px 12px 40px; }
+      .logo { font-size: 22px; }
+      h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./">&larr; Back to map</a>
+
+    <header>
+      <p class="logo">Revenant</p>
+      <h1>Accuracy method</h1>
+    </header>
+
+    <section class="status" aria-labelledby="status-heading">
+      <h2 id="status-heading">Human review in progress</h2>
+      <p><strong>No accuracy, precision or recall figures exist yet.</strong> The human annotation packet is not complete, so no model has been scored against human labels. Nothing on this page is a measured result.</p>
+      <p>Map readings shown in the app are what a vision model read on one historical map edition. They are not verified detections.</p>
+    </section>
+
+    <h2>What is being scored</h2>
+    <p>Each crop is one cropped historical USGS topographic map image. Two independent annotators label the crop blind to the place, year and model output. The model reading for the same crop is then compared with the human labels.</p>
+    <p>The scored classes are <code>quarry_gravel_pit</code>, <code>mine</code>, <code>cemetery</code> and <code>oil_gas_well</code>. A class is advertised only after it has been measured. None has been measured yet.</p>
+
+    <h2>How boxes are matched</h2>
+    <div class="rule">
+      <h3>Same class, IoU at least 0.5</h3>
+      <p>A model box matches a human box only when both have the same class and their intersection over union is at least 0.5. A pair at exactly 0.5 matches. A pair at 0.49 does not.</p>
+    </div>
+    <div class="rule">
+      <h3>One-to-one</h3>
+      <p>Candidate pairs are sorted by IoU, highest first. Each pair is assigned greedily, and each box is used at most once. Greedy assignment can differ from an optimal assignment when boxes overlap in complex ways. The scorer report states this in its <code>matching</code> field.</p>
+    </div>
+    <div class="rule">
+      <h3>Unmatched boxes</h3>
+      <p>An unmatched model box counts as a false positive. An unmatched human box counts as a false negative. Precision and recall are computed per class.</p>
+    </div>
+
+    <h2>Unknown, clipped and unresolved crops</h2>
+    <div class="rule">
+      <h3>Unknown is not a negative</h3>
+      <p>Annotators mark a crop unknown when it is blank, clipped, illegible, heavily stained, or cannot be decided. Unknown crops are reported as a separate count and are never counted as negatives.</p>
+    </div>
+    <div class="rule">
+      <h3>No supported detection is not absence</h3>
+      <p>An empty model result is recorded as "no supported detection". It is not read as "safe" or "absent". A reviewed negative is a human annotation that says no listed class is present after the whole crop was inspected.</p>
+    </div>
+    <div class="rule">
+      <h3>Unresolved model readings</h3>
+      <p>Errors, truncated output, invalid JSON, missing data, and model boxes that fail validation are unresolved. Those crops are excluded from precision and recall and counted. Invalid model boxes are counted, not repaired.</p>
+    </div>
+
+    <h2>Paired review and map-change candidates</h2>
+    <p>A paired review concerns one earlier feature, named by the annotation that holds its reference box. Same-class features elsewhere in the crop are not scored. A person who is not the model adjudicates each pair as <code>confirmed</code>, <code>not_confirmed</code> or <code>unresolved</code>, and the adjudicator is recorded.</p>
+    <p>The false flag rate is false flags divided by adjudicated flags. Unresolved flags are counted but left out of the denominator.</p>
+    <p>A <code>candidate_vanished</code> flag marks a possible change on the map for one selected earlier feature. It does not establish that the feature physically disappeared.</p>
+
+    <h2>Model uncertainty</h2>
+    <p>The model reports low, medium or high uncertainty for each box. That label is not a calibrated accuracy estimate. Accuracy will only be known from the human comparison described above.</p>
+
+    <h2>Sources</h2>
+    <p class="sources">Map images are historical U.S. Geological Survey topographic maps, obtained from the USGS historical topographic map collection on <code>prd-tnm.s3.amazonaws.com</code>.</p>
+    <p>Locations are approximate exploration centers, not addresses or park boundaries.</p>
+
+    <h2>Reproduce the scoring</h2>
+    <p>The scorer is documented in <a href="https://github.com/cvikl/revenant/blob/main/docs/evaluation.md">docs/evaluation.md</a>. It uses only the Python standard library, makes no network calls, and calls no model.</p>
+
+    <footer>
+      <p>Revenant · map readings, not verified detections.</p>
+    </footer>
+  </main>
+</body>
+</html>
