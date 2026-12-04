@@ -1,14 +1,20 @@
 import type { Crop, Edition, GeocodeMatch, Manifest, Reading, Status, PairedReview } from "./types";
 import { appPath } from "./appPath";
 
-export class ApiFailure extends Error {}
+export class ApiFailure extends Error {
+  status: number | null;
+  constructor(message: string, status: number | null = null) {
+    super(message);
+    this.status = status;
+  }
+}
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(appPath(url), init);
   } catch {
-    throw new ApiFailure("The Revenant server is not reachable.");
+    throw new ApiFailure("The Revenant server is not reachable.", null);
   }
   let data: unknown = null;
   try {
@@ -18,7 +24,7 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
   }
   if (!res.ok) {
     const msg = (data as { error?: { message?: string } } | null)?.error?.message;
-    throw new ApiFailure(msg ?? `Request failed (HTTP ${res.status}).`);
+    throw new ApiFailure(msg ?? `Request failed (HTTP ${res.status}).`, res.status);
   }
   return data as T;
 }
@@ -29,14 +35,36 @@ const post = (body: unknown): RequestInit => ({
   body: JSON.stringify(body)
 });
 
+export type CoverageResult = {
+  editions: Edition[];
+  undated: Edition[];
+  raw_count: number;
+  duplicates_removed: number;
+  filters: string;
+};
+
 export const getManifest = () => call<Manifest>("/api/seed/manifest");
 export const getStatus = () => call<Status>("/api/status");
 export const geocode = (address: string) =>
   call<{ matches: GeocodeMatch[]; note: string }>(`/api/geocode?address=${encodeURIComponent(address)}`);
-export const coverage = (lon: number, lat: number) =>
-  call<{ editions: Edition[]; undated: Edition[]; raw_count: number; duplicates_removed: number; filters: string }>(
-    `/api/coverage?lon=${lon}&lat=${lat}`
-  );
+
+/**
+ * Catalog coverage for a point. Uses the MCP route and unwraps `.coverage`.
+ * Falls back to the direct route only when the MCP route answers 404 (disabled or an older server).
+ * Other failures, including 502 and 429, are thrown without retrying.
+ */
+export async function coverage(lon: number, lat: number): Promise<CoverageResult> {
+  const query = `lon=${lon}&lat=${lat}`;
+  try {
+    const r = await call<{ coverage: CoverageResult }>(`/api/mcp/coverage?${query}`);
+    return r.coverage;
+  } catch (e) {
+    if (e instanceof ApiFailure && e.status === 404) {
+      return call<CoverageResult>(`/api/coverage?${query}`);
+    }
+    throw e;
+  }
+}
 export const fetchCrop = (objectid: number, lon: number, lat: number) =>
   call<{ edition: Edition; crop: Crop }>("/api/crop", post({ objectid, lon, lat }));
 export const rereadSeed = (location_id: string, objectid: number) =>

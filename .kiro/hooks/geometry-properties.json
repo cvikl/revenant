@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "geometry-properties",
+      "description": "Run the geo and ghost property tests after src/geo.ts, src/ghost.ts or tests/ghost-properties.test.ts is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(src/(geo|ghost)\\.ts|tests/ghost-properties\\.test\\.ts)$",
+      "action": { "type": "command", "command": "npm run test:web -- tests/geo.test.ts tests/ghost-properties.test.ts" },
+      "timeout": 120
+    }
+  ]
+}

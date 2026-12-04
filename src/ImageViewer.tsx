@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { appPath } from "./appPath";
+import { ghostGlowStyle, neutralMarkerStyle, prefersReducedMotion, type GhostRef } from "./ghost";
 import type { Edition } from "./types";
 
 export type View = { scale: number; x: number; y: number };
@@ -12,14 +13,21 @@ type Props = {
   view: View;
   onView: (v: View) => void;
   caption?: string;
+  ghost?: GhostRef | null;
 };
 
-export function ImageViewer({ edition, selectedId, onSelect, view, onView, caption }: Props) {
+export function ImageViewer({ edition, selectedId, onSelect, view, onView, caption, ghost }: Props) {
   const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
+  // Which image URL has finished loading (or failed). Evidence stays hidden until its own URL loads.
+  const [load, setLoad] = useState<{ src: string; ok: boolean } | null>(null);
   const crop = edition.crop;
   if (!crop) {
     return <div className="viewer empty">No crop loaded for this edition.</div>;
   }
+  const src = appPath(crop.url);
+  const shown = load?.src === src && load.ok;
+  const failed = load?.src === src && !load.ok;
+  const reduced = prefersReducedMotion();
   const zoom = (f: number) => onView({ ...view, scale: Math.min(8, Math.max(1, view.scale * f)) });
   return (
     <div
@@ -56,13 +64,39 @@ export function ImageViewer({ edition, selectedId, onSelect, view, onView, capti
           transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`
         }}
       >
-        <img src={appPath(crop.url)} alt={`USGS map scan, ${edition.label}`} draggable={false} />
-        {edition.reading?.detections.map((d) => (
+        {/* key remounts the img per URL, so the previous scan is never shown under the new edition's evidence. */}
+        <img
+          key={src}
+          src={src}
+          alt={`USGS map scan, ${edition.label}`}
+          draggable={false}
+          onLoad={() => setLoad({ src, ok: true })}
+          onError={() => setLoad({ src, ok: false })}
+        />
+        {shown && ghost ? (
+          <button
+            type="button"
+            className="ghost-box"
+            style={{
+              ...ghostGlowStyle(reduced),
+              position: "absolute",
+              left: `${ghost.box[0] * 100}%`,
+              top: `${ghost.box[1] * 100}%`,
+              width: `${(ghost.box[2] - ghost.box[0]) * 100}%`,
+              height: `${(ghost.box[3] - ghost.box[1]) * 100}%`
+            }}
+            aria-label="Earlier model reading at this position. Open."
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={ghost.onOpen}
+          />
+        ) : null}
+        {shown && edition.reading?.detections.map((d) => (
           <button
             key={d.id}
             type="button"
             className={"box" + (d.id === selectedId ? " selected" : "")}
             style={{
+              ...(d.id === selectedId ? {} : neutralMarkerStyle(reduced)),
               left: `${d.box[0] * 100}%`,
               top: `${d.box[1] * 100}%`,
               width: `${(d.box[2] - d.box[0]) * 100}%`,
@@ -80,6 +114,7 @@ export function ImageViewer({ edition, selectedId, onSelect, view, onView, capti
         <button type="button" onClick={() => zoom(0.8)} aria-label="Zoom out">&minus;</button>
         <button type="button" onClick={() => onView(INITIAL_VIEW)} aria-label="Reset view">Reset</button>
       </div>
+      {failed ? <div role="status">Scan failed to load. Readings are unresolved.</div> : !shown ? <div role="status">Loading {edition.label} scan.</div> : null}
       {caption ? <div className="viewer-caption">{caption}</div> : null}
     </div>
   );

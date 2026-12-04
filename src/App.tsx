@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as api from "./api";
+import { appPath } from "./appPath";
 import { classLabel } from "./citation";
 import { EvidenceCard, ReadingBadge, ReadingMeta } from "./Evidence";
 import { INITIAL_VIEW, ImageViewer, type View } from "./ImageViewer";
 import { MapView, webglAvailable } from "./MapView";
 import { downloadReport } from "./report";
+import { deriveGhostReference, type GhostRef } from "./ghost";
 import type { Edition, GeocodeMatch, Location, LonLat, Manifest, Reading, Status, PairedReview } from "./types";
 
 const COORD = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/;
@@ -18,9 +20,15 @@ const KEYWORDS: Record<string, string> = {
   colma: "colma"
   ,"lone mountain": "lone-mountain", "san francisco": "lone-mountain"
 };
+const COLMA_HISTORY_URL = "https://www.colmahistory.com/history/";
 
 function fmt(c: LonLat) {
   return `${c[1].toFixed(4)}, ${c[0].toFixed(4)}`;
+}
+
+// Opens a location on its 1895 edition when one exists, otherwise on the first edition.
+function startIndex(l: Location | null) {
+  return Math.max(0, l?.editions.findIndex((e) => e.effective_year === 1895) ?? 0);
 }
 
 export function App() {
@@ -31,6 +39,7 @@ export function App() {
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [live, setLive] = useState<Location | null>(null);
+  const [liveNote, setLiveNote] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Record<string, Reading>>({});
   const [reviewOverrides, setReviewOverrides] = useState<Record<string, PairedReview>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -44,12 +53,23 @@ export function App() {
   const [panelOpen, setPanelOpen] = useState(false);
   const center = useRef<LonLat>([-122.449, 37.780]);
   const attemptedCrops = useRef(new Set<string>());
+  // Each search or location change gets a number. Responses from older requests are ignored.
+  const seq = useRef(0);
   const gl = useMemo(() => webglAvailable(), []);
 
   useEffect(() => {
     api.getManifest().then(setManifest).catch((e: Error) => setFatal(e.message));
     api.getStatus().then(setStatus).catch(() => setStatus(null));
   }, []);
+
+  useEffect(() => {
+    if (!manifest) return;
+    const first = manifest.locations.find((l) => l.id === "lone-mountain") ?? null;
+    if (first) {
+      setIdx(startIndex(first));
+      center.current = first.center;
+    }
+  }, [manifest]);
 
   const loc: Location | null = useMemo(() => {
     const base = locId === "live" ? live : manifest?.locations.find((l) => l.id === locId) ?? null;
@@ -70,6 +90,20 @@ export function App() {
   const edition: Edition | null = loc ? loc.editions[Math.min(idx, loc.editions.length - 1)] ?? null : null;
   const other: Edition | null = loc ? loc.editions[Math.min(cmpIdx, loc.editions.length - 1)] ?? null : null;
   const det = edition?.reading?.detections.find((d) => d.id === selected) ?? null;
+  const ghostRef = loc && edition ? deriveGhostReference(loc, edition) : null;
+  // Opens compare with the earlier edition as A (its detection selected) and the clicked current edition as B.
+  const ghost: GhostRef | null = ghostRef
+    ? {
+        box: ghostRef.box,
+        onOpen: () => {
+          setIdx(ghostRef.earlierIndex);
+          setCmpIdx(idx);
+          setSelected(ghostRef.detectionId);
+          setCompare(true);
+        }
+      }
+    : null;
+  const liveStatus = status as (Status & { live_reading_blocked?: string | null }) | null;
 
   useEffect(() => {
     if (!loc || !edition || edition.crop || !loc.live || busy) return;
@@ -88,24 +122,37 @@ export function App() {
       .finally(() => setBusy(null));
   }, [loc, edition, busy]);
 
-  const pick = useCallback((id: string) => {
+  // Switches the visible location and clears view state that belonged to the previous one.
+  function applyLocation(id: string, base: Location | null) {
     setLocId(id);
-    setIdx(0);
+    setIdx(startIndex(base));
     setCmpIdx(2);
     setSelected(null);
     setCompare(false);
     setView(INITIAL_VIEW);
     setMatches([]);
+    if (base) center.current = base.center;
+  }
+
+  function pick(id: string) {
+    seq.current += 1;
+    setBusy(null);
     setNotice(null);
-  }, []);
+    setLiveNote(null);
+    const base = manifest?.locations.find((l) => l.id === id) ?? null;
+    applyLocation(id, base);
+  }
 
   async function openCoverage(lon: number, lat: number, name: string) {
+    const id = ++seq.current;
     setBusy("Querying the USGS historical map catalog for this point");
     setNotice(null);
+    setMatches([]);
     try {
       const r = await api.coverage(lon, lat);
+      if (id !== seq.current) return;
       if (!r.editions.length) {
-        setNotice("No Category 1 topographic editions at scale 1:62,500 or larger cover this point.");
+        setNotice(`No USGS historical map editions cover ${name}. Nothing was read at this point, so this is not a negative result.`);
         return;
       }
       const l: Location = {
@@ -118,16 +165,16 @@ export function App() {
         live: true
       };
       setLive(l);
-      pick("live");
-      setNotice(
+      setLiveNote(
         `${r.editions.length} distinct editions from ${r.raw_count} catalog records (${r.duplicates_removed} duplicates removed${
           r.undated.length ? `, ${r.undated.length} with unresolved dates left out` : ""
-        }). Not a seeded location: crops load on demand and have no saved readings.`
+        }). Not a built-in location: crops load on demand and have no saved readings.`
       );
+      applyLocation("live", l);
     } catch (e) {
-      setNotice((e as Error).message);
+      if (id === seq.current) setNotice(`Coverage lookup failed, so no editions were read. ${(e as Error).message}`);
     } finally {
-      setBusy(null);
+      if (id === seq.current) setBusy(null);
     }
   }
 
@@ -143,16 +190,26 @@ export function App() {
       const lon = Number(m[2]);
       return openCoverage(lon, lat, `Pin ${lat.toFixed(4)}, ${lon.toFixed(4)}`);
     }
+    const id = ++seq.current;
     setBusy("Asking the US Census geocoder for this address");
     setNotice(null);
+    setMatches([]);
     try {
       const r = await api.geocode(q);
+      if (id !== seq.current) return;
+      if (r.matches.length === 1) {
+        const only = r.matches[0];
+        return openCoverage(only.lon, only.lat, only.label);
+      }
+      if (!r.matches.length) {
+        setNotice(`The Census geocoder found no match for "${q}". Try a nearby address or lat, lon coordinates.`);
+        return;
+      }
       setMatches(r.matches);
-      setNotice(r.matches.length ? r.note : r.note);
     } catch (e) {
-      setNotice((e as Error).message);
+      if (id === seq.current) setNotice((e as Error).message);
     } finally {
-      setBusy(null);
+      if (id === seq.current) setBusy(null);
     }
   }
 
@@ -199,7 +256,7 @@ export function App() {
     return (
       <main className="fatal">
         <h1>Revenant</h1>
-        <p>{busy ?? "Loading the seeded location manifest from the local server"}</p>
+        <p>{busy ?? "Loading the location list from the local server"}</p>
       </main>
     );
   }
@@ -207,6 +264,27 @@ export function App() {
   const sameScan = compare && other && (other.objectid === edition.objectid || (other.crop_sha256 && other.crop_sha256 === edition.crop_sha256));
   const n = loc.editions.length;
   const canReread = !!status?.live_reading_enabled && !!edition.crop && !busy;
+  const blocked = liveStatus?.live_reading_blocked ?? null;
+  const statusLine = status
+    ? status.live_reading_enabled
+      ? `Live rereads are on, using ${status.model}. ${status.calls_used} of ${status.calls_cap} model calls used on this server.`
+      : blocked === "call_cap"
+        ? `Live rereads are paused: this server reached its limit of ${status.calls_cap} model calls.`
+        : blocked === "budget_unavailable"
+          ? "Live rereads are paused: this server cannot read its call counter right now."
+          : "Live rereads are off: this server has no model key configured."
+    : "Server status is unavailable, so live rereads cannot be checked.";
+  const storyReview = loc.paired_reviews?.find((r) => r.summary.state === "candidate_vanished") ?? null;
+  const storyEarlier = storyReview ? loc.editions.find((e) => e.objectid === storyReview.earlier_objectid)?.effective_year : null;
+  const storyLater = storyReview
+    ? storyReview.checks
+        .filter((c) => c.status === "not_detected")
+        .map((c) => loc.editions.find((e) => e.objectid === c.objectid)?.effective_year)
+        .filter((y): y is number => y != null)
+    : [];
+  const onLaterCheck = !!storyReview?.checks.some((c) => c.status === "not_detected" && c.objectid === edition.objectid);
+  // On a later scan with a linked ghost, the banner shrinks to one note so the map and ghost stay visible.
+  const bannerCollapsed = loc.id === "lone-mountain" && onLaterCheck && !!ghost && storyEarlier != null;
 
   return (
     <div className={`app${det ? " has-evidence" : ""}`}>
@@ -222,13 +300,13 @@ export function App() {
           <button type="submit">Search</button>
           <button
             type="button"
-            title={gl && !compare ? "Use the current map center as a pin" : "Use this location's center as a pin"}
+            title={gl && !compare ? "Read the map at its current center" : "Read the center of this location"}
             onClick={() => {
               const point = gl && !compare ? center.current : loc.center;
               openCoverage(point[0], point[1], `Pin ${fmt(point)}`);
             }}
           >
-            Pin
+            Read this spot
           </button>
         </form>
         <div className="top-actions">
@@ -243,6 +321,31 @@ export function App() {
           </button>
         </div>
       </header>
+
+      {!compare ? (
+        <aside className={`intro-banner${bannerCollapsed ? " collapsed" : ""}`} aria-labelledby="intro-title">
+          <h2 id="intro-title">See what old maps show</h2>
+          <p className="intro-audience">For historians, reporters and homebuyers.</p>
+          {bannerCollapsed ? (
+            <p className="intro-story">
+              The green box marks the {storyEarlier} cemetery reading on this scan. It is a map-change candidate, not proof of removal.
+            </p>
+          ) : loc.id === "lone-mountain" && storyReview && storyEarlier != null && storyLater.length ? (
+            <p className="intro-story">
+              An {storyEarlier} scan marks a cemetery here. {storyLater.length === 2 ? "Two later scans" : "Later scans"}, from{" "}
+              {storyLater.join(" and ")}, do not depict that same feature.
+            </p>
+          ) : null}
+          <p className="intro-actions">
+            {bannerCollapsed ? null : loc.id === "lone-mountain" ? (
+              <button type="button" onClick={() => pick("colma")}>Explore Colma</button>
+            ) : (
+              <button type="button" onClick={() => pick("lone-mountain")}>Back to Lone Mountain</button>
+            )}
+            <a href={COLMA_HISTORY_URL} target="_blank" rel="noreferrer noopener">Colma cemetery history ↗</a>
+          </p>
+        </aside>
+      ) : null}
 
       <main className="stage">
         {compare ? (
@@ -264,15 +367,32 @@ export function App() {
             </label>
           </div>
         ) : gl && edition.crop ? (
-          <MapView edition={edition} selectedId={selected} onSelect={setSelected} onCenter={(c) => (center.current = c)} locationKey={loc.id + loc.center.join()} />
+          <MapView edition={edition} selectedId={selected} onSelect={setSelected} onCenter={(c) => (center.current = c)} locationKey={loc.id + loc.center.join()} ghost={ghost} />
         ) : edition.crop ? (
           <div className="fallback">
             <p className="meta">WebGL is unavailable, so the scan is shown as an interactive image.</p>
-            <ImageViewer edition={edition} selectedId={selected} onSelect={setSelected} view={view} onView={setView} />
+            <ImageViewer edition={edition} selectedId={selected} onSelect={setSelected} view={view} onView={setView} ghost={ghost} />
           </div>
         ) : (
           <div className="viewer empty">{busy ?? "No crop for this edition."}</div>
         )}
+        {matches.length > 1 ? (
+          <div className="match-picker" role="region" aria-label="Choose a geocoder match">
+            <p className="meta">Choose the location to read.</p>
+            <ul>
+              {matches.map((m) => (
+                <li key={m.label}>
+                  <button type="button" onClick={() => openCoverage(m.lon, m.lat, m.label)}>
+                    {m.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={() => setMatches([])}>
+              Cancel
+            </button>
+          </div>
+        ) : null}
         {busy ? (
           <div className="busy" role="status">
             {busy}
@@ -307,31 +427,22 @@ export function App() {
               setIdx(loc.editions.findIndex(e => e.objectid === review.earlier_objectid));
               setSelected(review.detection_id); setCompare(true); setCmpIdx(2); setPanelOpen(false);
             }}>
-            <span className="eyebrow">Follow the evidence</span>
-            <strong>{loc.id === "lone-mountain" ? "The cemetery north of Lone Mountain" : "A missing label is not enough"}</strong>
-            <span>{[loc.editions.find(e => e.objectid === review.earlier_objectid)?.effective_year,
-              ...review.checks.map(c => loc.editions.find(e => e.objectid === c.objectid)?.effective_year)].join(" → ")} · Open the case ↗</span>
+            <span className="eyebrow">Start here</span>
+            <strong>{loc.id === "lone-mountain" ? "One selected cemetery is not depicted in 1947 or 1956" : "A missing label is not enough"}</strong>
+            <span className="case-detail">{loc.id === "lone-mountain" ? "Map-change candidate, not proof of removal. " : ""}{[loc.editions.find(e => e.objectid === review.earlier_objectid)?.effective_year,
+              ...review.checks.map(c => loc.editions.find(e => e.objectid === c.objectid)?.effective_year)].join(" → ")} · Open the evidence ↗</span>
           </button>
         ))}
-        <p className="meta">
-          {fmt(loc.center)}. {loc.center_note}
-        </p>
-        {matches.length ? (
-          <ul className="matches">
-            {matches.map((m) => (
-              <li key={m.label}>
-                <button type="button" onClick={() => openCoverage(m.lon, m.lat, m.label)}>
-                  {m.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
         <h3>{edition.label}</h3>
         <p className="meta">
-          {edition.map_name}, {edition.state}, 1:{edition.scale}. Scan {edition.scan_id}, raster ID {edition.objectid}.
-          {edition.imprint_year && edition.imprint_year !== edition.base_year ? ` Printed ${edition.imprint_year}; timeline follows map content dates.` : ""}
+          {edition.map_name}, {edition.state}.
         </p>
+        {ghost && ghostRef ? (
+          <p className="ghost-note">
+            The green box is the {loc.editions[ghostRef.earlierIndex].label} reading, placed on this crop. Label positions are approximate.{" "}
+            <button type="button" className="linklike" onClick={ghost.onOpen}>Open linked preview</button>
+          </p>
+        ) : null}
         <ReadingBadge reading={edition.reading} />
         {edition.reading ? <ReadingMeta reading={edition.reading} /> : null}
         {edition.reading?.state === "unresolved" ? (
@@ -349,13 +460,6 @@ export function App() {
         <button type="button" className="primary" disabled={!canReread} onClick={reread}>
           Reread this edition live
         </button>
-        <p className="meta">
-          {status
-            ? status.live_reading_enabled
-              ? `Calls ${status.model}. ${status.calls_used} of ${status.calls_cap} server calls used.`
-              : "Live reading is unavailable: no model credential on this server."
-            : "Server status unavailable."}
-        </p>
         <h3>Evidence in this crop</h3>
         {edition.reading?.detections.length ? (
           <ul className="evidence-list">
@@ -371,6 +475,7 @@ export function App() {
         ) : (
           <p className="meta">None to list.</p>
         )}
+        <p className="credit">Map images: USGS Historical Topographic Map Collection.</p>
       </section>
 
       {det && edition.reading ? <EvidenceCard key={`${loc.id}:${edition.objectid}:${det.id}`} loc={loc} edition={edition} det={det}
@@ -434,6 +539,18 @@ export function App() {
             ) : null}
             {edition.citation ? <p className="meta">{edition.citation}</p> : null}
             <p className="meta">Original scans have different scales and georeferencing accuracy. The overlaid boxes locate printed evidence; they do not establish exact ground boundaries.</p>
+            <h3>Technical details</h3>
+            <p className="meta">Center: {fmt(loc.center)}. {loc.center_note}</p>
+            <p className="meta">
+              {edition.map_name}, {edition.state}, 1:{edition.scale}. Scan {edition.scan_id}, raster ID {edition.objectid}.
+              {edition.imprint_year && edition.imprint_year !== edition.base_year ? ` Printed ${edition.imprint_year}; timeline follows map content dates.` : ""}
+            </p>
+            {liveNote && loc.live ? <p className="meta">{liveNote}</p> : null}
+            <p className="meta">{statusLine}</p>
+            <p className="meta">
+              Map images: USGS Historical Topographic Map Collection. Model uncertainty is not calibrated accuracy; see{" "}
+              <a href={appPath("accuracy.html")} target="_blank" rel="noreferrer noopener">accuracy and limits</a>.
+            </p>
             <p><button type="button" className="primary" onClick={() => downloadReport(loc)}>Download evidence report (.json)</button></p>
             <button type="button" className="primary" onClick={() => setSourceOpen(false)}>
               Close
