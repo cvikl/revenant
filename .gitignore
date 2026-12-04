@@ -11,4 +11,5 @@ __pycache__/
 internal/
 release/
 submission/
+START-HERE.html
 *.log

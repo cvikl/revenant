@@ -48,7 +48,7 @@ To pass a key into the container, add `-e GEMINI_API_KEY` to the `docker run` co
 
 Other options: `--host`, `--port`, `--cache-dir`, `--budget-path`, `--max-model-calls`, `--model-cooldown`. The matching environment variables are `REVENANT_HOST`, `REVENANT_PORT`, `REVENANT_CACHE_DIR`, `REVENANT_BUDGET_PATH`, `REVENANT_MAX_MODEL_CALLS` and `REVENANT_MODEL_COOLDOWN`. `REVENANT_MODEL` overrides the default model, `gemini-3.8-flash`.
 
-**Public deployment.** The initial build is live at https://vantapointlabs.com/revenant/, and the source is public at https://github.com/cvikl/revenant under the MIT License. The revised story and reveal are staged for deployment, so the live site may show the earlier build until that deploy completes. Live reading is disabled on the public app because no key is configured there.
+**Public deployment.** The revised release is live at https://vantapointlabs.com/revenant/, verified on 4 December 2026 at about 14:44 UTC. The source is public at https://github.com/cvikl/revenant under the MIT License. Live reading is disabled on the public app (`live_reading_enabled: false`) until a free-tier Gemini key is confirmed and set.
 
 ## Explore
 
@@ -105,6 +105,6 @@ The Kiro revision record, including what was checked and what remains open, is i
 
 ## Status and license
 
-The initial build is live. The revised story and reveal are staged, not yet deployed. Live Gemini readings are not enabled on the public app. The project is not finished: the open items in [docs/kiro-revision-log.md](docs/kiro-revision-log.md) are still unresolved, and no human accuracy study has been completed.
+The revised release is live on the public app, verified on 4 December 2026. Live Gemini readings are not enabled there yet. The project is not finished: the open items in [docs/kiro-revision-log.md](docs/kiro-revision-log.md) are still unresolved, and no human accuracy study has been completed.
 
 Application code: **MIT**, see [LICENSE](LICENSE). USGS source maps and third-party libraries keep their own attribution and terms.

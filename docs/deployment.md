@@ -1,11 +1,13 @@
 # Deployment handoff
 
-Checked on 4 December 2026 (UTC, about 14:30). These checks were run from outside the host, without logging in.
+Revised release verified live on 4 December 2026, about 14:44 UTC. The earlier checks in this document were run from outside the host, without logging in.
 
 ## Current public deployment
 
+- Revised release: verified live over HTTPS on the main domain. Backend prompt version `revenant-2`. Persistent budget cap of 50. Real-browser MCP coverage and 375px layout checked.
+- Clean clone at commit 562039c was installed, the seed was regenerated, 239 tests passed and the build succeeded.
 - App: https://vantapointlabs.com/revenant/ returns HTTP 200 and serves the Revenant single-page app.
-- Status: https://vantapointlabs.com/revenant/api/status returns HTTP 200 with JSON. At the time of the check it reported `configured: false`, `credential_source: null` and `live_reading_enabled: false`.
+- Status: https://vantapointlabs.com/revenant/api/status returns HTTP 200 with JSON. It reports `live_reading_enabled: false` until a confirmed free-tier Gemini key is configured.
 - Source: https://github.com/cvikl/revenant is public. Its `LICENSE` file on `main` is the MIT License, copyright "Revenant contributors" (2026). The GitHub tree on `main` includes `.kiro/`, `render.yaml`, `Dockerfile` and `docs/deployment.md`.
 
 Live inference is **disabled** on the public app. It stays disabled until a free-tier Gemini key is confirmed and set as a private environment variable. Do not describe live readings as enabled on the public app. Saved evidence works without a key. The live comparison in the demo video was recorded locally, not on the public app.
@@ -24,7 +26,7 @@ The repository does not contain the Caddyfile. The behaviour below comes from ob
 
 The app builds with a base path set at build time. The repository's `vite.config.ts` sets no `base`, so the default is `/`.
 
-- `npx vite build --base=/revenant/` writes `index.html` that loads `/revenant/assets/...`. The public page loads `/revenant/assets/index-DCr86t6t.js`, which matches the hash produced by this build.
+- `npx vite build --base=/revenant/` writes `index.html` that loads `/revenant/assets/...`. The public page loads hashed files under `/revenant/assets/`. Asset names change per build, so this document does not pin them.
 - `src/appPath.ts` prefixes `import.meta.env.BASE_URL` to every API call, so the base must match the public path at build time. A `/revenant/` build calls `/revenant/api/...`.
 - A build with the default base writes `/assets/...` and calls `/api/...`. This is the root deployment. The root deployment is still supported, and it works when the app is served directly at `/` with no prefix.
 
@@ -37,7 +39,7 @@ The Dockerfile builds the web app in one stage and runs `python3 -m server --hos
 Environment:
 
 - `GEMINI_API_KEY`: private server variable. Set it only when a free-tier key is confirmed. Never put it in the repository, Devpost, or any frontend variable.
-- `REVENANT_MAX_MODEL_CALLS`: default 50 per process.
+- `REVENANT_MAX_MODEL_CALLS`: default 50 per process. The public release uses a persistent budget cap of 50.
 - `REVENANT_MODEL_COOLDOWN`: default 10 seconds.
 - `REVENANT_CACHE_DIR`: set to `/tmp/revenant-cache` in the image. The cache is not persistent, and call counts reset on restart.
 
