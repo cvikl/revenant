@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "historic-maps": {
+      "command": "python3",
+      "args": ["-m", "server.mcp_server"],
+      "timeout": 30000
+    }
+  }
+}

@@ -1,11 +1,10 @@
 import base64
 import datetime
-import functools
-import importlib.util
 import json
 import os
 import re
 import socket
+import stat
 import time
 import urllib.error
 import urllib.parse
@@ -13,8 +12,6 @@ import urllib.request
 
 from . import contract
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROBE_PATH = os.path.join(ROOT, "internal", "research", "vision_probe.py")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 DEFAULT_MODEL = "gemini-3.8-flash"
 PROMPT_VERSION = "revenant-1"
@@ -69,29 +66,65 @@ Use null for later_box when not depicted.
 """
 
 
-@functools.lru_cache(maxsize=1)
-def _load_probe():
-    if not os.path.isfile(PROBE_PATH):
-        return None
-    spec = importlib.util.spec_from_file_location("revenant_vision_probe", PROBE_PATH)
-    mod = importlib.util.module_from_spec(spec)
+KEY_NAMES = ("GEMINI_API_KEY", "GOOGLE_API_KEY")
+KEY_FILE_VAR = "GEMINI_API_KEY_FILE"
+KEY_FILE_MAX = 1024
+KEY_RE = re.compile(r"^[A-Za-z0-9_\-]{16,512}$")
+
+
+def _read_key_file(path):
+    """Returns (key, problem). The file holds the bare key or NAME=key for a name in KEY_NAMES."""
     try:
-        spec.loader.exec_module(mod)
-    except Exception:
-        return None
-    return mod
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+    except OSError:
+        return None, "%s could not be opened" % KEY_FILE_VAR
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            return None, "%s is not a regular file" % KEY_FILE_VAR
+        raw = os.read(fd, KEY_FILE_MAX + 1)
+    except OSError:
+        return None, "%s could not be read" % KEY_FILE_VAR
+    finally:
+        os.close(fd)
+    if len(raw) > KEY_FILE_MAX:
+        return None, "%s is too large" % KEY_FILE_VAR
+    try:
+        lines = [ln.strip() for ln in raw.decode("utf-8").splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    except UnicodeDecodeError:
+        return None, "%s is not text" % KEY_FILE_VAR
+    candidates = []
+    for ln in lines:
+        if ln.startswith("export "):
+            ln = ln[7:].lstrip()
+        name, sep, val = ln.partition("=")
+        if sep:
+            if name.strip() not in KEY_NAMES:
+                continue
+            val = val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+                val = val[1:-1]
+            candidates.append(val)
+        else:
+            candidates.append(ln)
+    if len(candidates) != 1 or not KEY_RE.match(candidates[0]):
+        return None, "%s does not hold exactly one key" % KEY_FILE_VAR
+    return candidates[0], None
 
 
 def load_key():
-    probe = _load_probe()
-    if probe is not None and hasattr(probe, "load_key"):
-        try:
-            key, source = probe.load_key()
-            if key:
-                return key, source, "probe loader"
-        except Exception:
-            pass
-    for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
+    """Returns (key, source, note). Never logs or returns the key outside the first slot.
+
+    A key file is read only when GEMINI_API_KEY_FILE is set. When it is set, it is the
+    only source: a bad file leaves the server without a credential instead of falling
+    back to another variable. Otherwise GEMINI_API_KEY, then GOOGLE_API_KEY.
+    """
+    path = os.environ.get(KEY_FILE_VAR, "").strip()
+    if path:
+        key, problem = _read_key_file(path)
+        if key:
+            return key, "file", "file named by %s" % KEY_FILE_VAR
+        return None, None, problem
+    for name in KEY_NAMES:
         v = os.environ.get(name, "").strip()
         if v:
             return v, "environment", "process environment"
@@ -117,9 +150,12 @@ class GeminiReader:
         self.transport = transport or self._post
 
     def status(self):
-        key, source, via = self.key_loader()
-        return {"configured": bool(key), "credential_source": source, "model": self.model,
-                "provider": "Google Gemini API", "prompt_version": PROMPT_VERSION}
+        key, source, note = self.key_loader()
+        out = {"configured": bool(key), "credential_source": source, "model": self.model,
+               "provider": "Google Gemini API", "prompt_version": PROMPT_VERSION}
+        if not key and note:
+            out["credential_problem"] = note
+        return out
 
     def _post(self, key, body):
         req = urllib.request.Request(

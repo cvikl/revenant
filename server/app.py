@@ -11,9 +11,9 @@ import urllib.parse
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import catalog, comparison, contract, geo
+from . import catalog, comparison, contract, geo, mcp_client
 from .gemini import GeminiReader
-from .limits import Limiter
+from .limits import ClientResolver, ConfigError, Limiter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_BODY = 2048
@@ -45,13 +45,18 @@ class ApiError(Exception):
 
 class App:
     def __init__(self, dist_dir, seed_dir, cache_dir, max_model_calls=50, model_cooldown=10.0,
-                 reader=None, limiter=None, fetch_json=None, fetch_bytes=None):
+                 reader=None, limiter=None, fetch_json=None, fetch_bytes=None,
+                 budget_path=None, trusted_proxies=(), mcp=None):
         self.dist_dir = os.path.abspath(dist_dir)
         self.seed_dir = os.path.abspath(seed_dir)
         self.cache_dir = os.path.abspath(cache_dir)
         self.reader = reader or GeminiReader()
         self.limiter = limiter or Limiter(
-            {"model": model_cooldown, "crop": 2.0, "coverage": 1.0, "geocode": 1.0}, max_model_calls)
+            {"model": model_cooldown, "crop": 2.0, "coverage": 1.0, "geocode": 1.0}, max_model_calls,
+            budget_path=budget_path)
+        self.clients = ClientResolver(trusted_proxies)
+        self.mcp = mcp
+        self.last_mcp_proof = None
         self.fetch_json = fetch_json or catalog.fetch_json
         self.fetch_bytes = fetch_bytes or catalog.fetch_bytes
         self.manifest = self._load_manifest()
@@ -95,8 +100,26 @@ class App:
     def status(self):
         s = self.reader.status()
         s.update(self.limiter.snapshot())
-        s["live_reading_enabled"] = bool(s["configured"])
+        if not s["configured"]:
+            blocked = "no_credential"
+        elif not s["budget_available"]:
+            blocked = "budget_unavailable"
+        elif s["calls_remaining"] <= 0:
+            blocked = "call_cap"
+        else:
+            blocked = None
+        s["live_reading_enabled"] = blocked is None
+        s["live_reading_blocked"] = blocked
         return s
+
+    @staticmethod
+    def refuse_model_call(refusal):
+        """Maps a limiter refusal to an error. Any reason not listed still refuses."""
+        if refusal == "cap":
+            raise ApiError(429, "call_cap", "this server's model call cap has been reached")
+        if refusal == "busy":
+            raise ApiError(429, "busy", "two model calls are already running, try again shortly")
+        raise ApiError(503, "budget_unavailable", "the model call budget cannot be verified, so no call was made")
 
     def do_geocode(self, client, query):
         address = (query.get("address") or [""])[0].strip()
@@ -127,6 +150,52 @@ class App:
         result["query"] = {"lon": lon, "lat": lat}
         result["provider"] = "USGS Historical Topographic Maps via ArcGIS ImageServer"
         return result
+
+    def mcp_status(self):
+        if self.mcp is None:
+            return {"enabled": False, "transport": None, "wire_protocol": False, "tools": [],
+                    "last_proof": None, "disclosure": "The historic-maps tools are not enabled on this server."}
+        out = dict(self.mcp.describe(), enabled=True, last_proof=self.last_mcp_proof)
+        out["disclosure"] = (
+            "Calls go through the historic-maps MCP server over stdio (JSON-RPC messages to a child process)."
+            if out["wire_protocol"] else
+            "Calls use the same tool functions inside this server process. No MCP messages are exchanged.")
+        out["scope"] = "Coverage and edition metadata only. No imagery, no model calls."
+        return out
+
+    def _mcp_call(self, client, tool, arguments):
+        if self.mcp is None:
+            raise ApiError(404, "mcp_disabled", "the historic-maps tools are not enabled on this server")
+        self.rate(client, "coverage")
+        try:
+            data, proof = self.mcp.call(tool, arguments)
+        except mcp_client.McpToolFailure as e:
+            raise ApiError(502, "tool_failed", "historic-maps %s: %s" % (tool, e))
+        except mcp_client.McpError as e:
+            raise ApiError(502, "mcp_unavailable", "historic-maps MCP: %s" % e)
+        self.last_mcp_proof = proof
+        return data, proof
+
+    def do_mcp_coverage(self, client, query):
+        try:
+            lon = float((query.get("lon") or [""])[0])
+            lat = float((query.get("lat") or [""])[0])
+        except ValueError:
+            raise ApiError(400, "bad_request", "lon and lat must be numbers")
+        if not geo.valid_lonlat(lon, lat):
+            raise ApiError(400, "out_of_range", "coordinates are outside the supported United States range")
+        data, proof = self._mcp_call(client, "coverage", {"lon": lon, "lat": lat})
+        return {"coverage": data, "mcp": proof}
+
+    def do_mcp_edition(self, client, query):
+        try:
+            oid = int((query.get("objectid") or [""])[0])
+        except ValueError:
+            raise ApiError(400, "bad_request", "objectid must be a positive integer")
+        if not _is_int(oid):
+            raise ApiError(400, "bad_request", "objectid must be a positive integer")
+        data, proof = self._mcp_call(client, "edition_metadata", {"objectid": oid})
+        return {"edition": data["edition"], "provider": data["provider"], "mcp": proof}
 
     def do_crop(self, client, body):
         oid = body.get("objectid")
@@ -184,10 +253,8 @@ class App:
             raise ApiError(503, "model_unconfigured", "no model credential is configured on this server")
         self.rate(client, "model")
         refusal = self.limiter.reserve_model_call()
-        if refusal == "cap":
-            raise ApiError(429, "call_cap", "this server's model call cap has been reached")
-        if refusal == "busy":
-            raise ApiError(429, "busy", "two model calls are already running, try again shortly")
+        if refusal is not None:
+            self.refuse_model_call(refusal)
         try:
             reading = self.reader.read(png)
         finally:
@@ -249,14 +316,18 @@ class App:
         if not self.reader.status()["configured"]:
             raise ApiError(503, "model_unconfigured", "no model credential is configured on this server")
         self.rate(client, "model")
-        if self.limiter.snapshot()["calls_remaining"] < 2:
+        budget = self.limiter.snapshot()
+        if not budget["budget_available"]:
+            self.refuse_model_call("budget_unavailable")
+        if budget["calls_remaining"] < 2:
             raise ApiError(429, "call_cap", "fewer than two model calls remain under this server's cap")
         checks = []
         for ed, png in zip(laters, pngs[1:]):
             refusal = self.limiter.reserve_model_call()
-            if refusal:
-                outcome = dict(contract.unresolved_check(
-                    "model call not made: " + ("call cap reached" if refusal == "cap" else "model capacity busy")),
+            if refusal is not None:
+                why = {"cap": "call cap reached", "busy": "model capacity busy"}.get(
+                    refusal, "call budget could not be verified")
+                outcome = dict(contract.unresolved_check("model call not made: " + why),
                     finish_reason=None, read_utc=None, elapsed_seconds=0,
                     model=self.reader.status()["model"], prompt_version=None)
             else:
@@ -342,7 +413,7 @@ def make_handler(app):
             sys.stderr.write("%s %s\n" % (self.command, urllib.parse.urlsplit(self.path).path))
 
         def client(self):
-            return self.client_address[0]
+            return app.clients.resolve(self.client_address[0], self.headers.get_all("X-Forwarded-For"))
 
         def send_bytes(self, status, data, ctype, extra=None):
             self.send_response(status)
@@ -416,6 +487,12 @@ def make_handler(app):
             if method == "GET" and path.startswith("/api/cache/crop/") and path.endswith(".png"):
                 data = app.read_cache_png(path.rsplit("/", 1)[1][:-4])
                 return self.png(data)
+            if method == "GET" and path == "/api/mcp/status":
+                return self.send_json(200, app.mcp_status())
+            if method == "GET" and path == "/api/mcp/coverage":
+                return self.send_json(200, app.do_mcp_coverage(self.client(), query))
+            if method == "GET" and path == "/api/mcp/edition":
+                return self.send_json(200, app.do_mcp_edition(self.client(), query))
             if method == "GET" and path == "/api/geocode":
                 return self.send_json(200, app.do_geocode(self.client(), query))
             if method == "GET" and path == "/api/coverage":
@@ -462,21 +539,51 @@ def build_server(host, port, app):
     return srv
 
 
+def make_mcp(mode):
+    if mode == "stdio":
+        return mcp_client.StdioMcpClient()
+    if mode == "direct":
+        return mcp_client.DirectTools()
+    if mode == "off":
+        return None
+    raise ConfigError("mcp mode must be stdio, direct or off")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python3 -m server", description="Revenant local server")
     ap.add_argument("--host", default=os.environ.get("REVENANT_HOST", "127.0.0.1"))
     ap.add_argument("--port", type=int, default=int(os.environ.get("REVENANT_PORT", "8000")))
     ap.add_argument("--max-model-calls", type=int, default=int(os.environ.get("REVENANT_MAX_MODEL_CALLS", "50")))
     ap.add_argument("--model-cooldown", type=float, default=float(os.environ.get("REVENANT_MODEL_COOLDOWN", "10")))
+    ap.add_argument("--budget-path", default=os.environ.get("REVENANT_BUDGET_PATH") or None,
+                    help="JSON file that keeps the model call count across restarts; without it the count is per process")
+    ap.add_argument("--trusted-proxy", action="append",
+                    default=[p for p in os.environ.get("REVENANT_TRUSTED_PROXIES", "").split(",") if p.strip()],
+                    help="IP or CIDR of a reverse proxy whose X-Forwarded-For is trusted (repeatable)")
+    ap.add_argument("--mcp", choices=("stdio", "direct", "off"), default=os.environ.get("REVENANT_MCP", "stdio"),
+                    help="how /api/mcp/* reaches the historic-maps tools: stdio MCP child process, "
+                         "direct in-process calls (no MCP messages), or off")
     ap.add_argument("--cache-dir", default=os.environ.get("REVENANT_CACHE_DIR", os.path.join(ROOT, ".cache")))
     args = ap.parse_args(argv)
-    app = App(os.path.join(ROOT, "dist"), os.path.join(ROOT, "seed"), args.cache_dir,
-              args.max_model_calls, args.model_cooldown)
+    try:
+        app = App(os.path.join(ROOT, "dist"), os.path.join(ROOT, "seed"), args.cache_dir,
+                  args.max_model_calls, args.model_cooldown,
+                  budget_path=args.budget_path, trusted_proxies=args.trusted_proxy,
+                  mcp=make_mcp(args.mcp))
+    except ConfigError as e:
+        print("configuration error: %s" % e, file=sys.stderr)
+        return 2
     if args.host not in ("127.0.0.1", "localhost", "::1"):
         print("warning: listening on %s; live model calls are guarded only by the built-in caps" % args.host,
               file=sys.stderr)
+        if not args.trusted_proxy:
+            print("note: no trusted proxy configured; clients behind a reverse proxy share one cooldown",
+                  file=sys.stderr)
+    if not args.budget_path:
+        print("note: no budget path; the model call count resets when this process restarts", file=sys.stderr)
     srv = build_server(args.host, args.port, app)
     st = app.status()
+    print("historic-maps tools: %s" % ("off" if app.mcp is None else app.mcp.describe()["transport"]))
     print("Revenant on http://%s:%d  model=%s credential=%s" % (
         args.host, srv.server_address[1], st["model"], "configured" if st["configured"] else "missing"))
     try:
@@ -485,4 +592,6 @@ def main(argv=None):
         pass
     finally:
         srv.server_close()
+        if app.mcp is not None:
+            app.mcp.close()
     return 0
