@@ -14,17 +14,21 @@ from . import contract
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 DEFAULT_MODEL = "gemini-3.8-flash"
-PROMPT_VERSION = "revenant-1"
+PROMPT_VERSION = "revenant-2"
 TIMEOUT_S = 90
 MAX_OUTPUT_TOKENS = 8192
 MODEL_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
+# Live single-crop readings cover only these classes. Other schema classes are
+# still valid in saved data and in the shared contract, but this reader never asks for them.
+LIVE_CLASSES = ("cemetery", "quarry_gravel_pit")
+
 PROMPT = """You are reading a crop of a historical USGS topographic map.
 Report only features that are visually supported in this image, in these classes:
 - quarry_gravel_pit: quarry or gravel pit (printed label or map symbol)
-- mine: mine (printed label or map symbol)
 - cemetery: cemetery (printed label or map symbol)
-- oil_gas_well: oil or gas well (printed label or map symbol)
+
+Do not report any other kind of feature, even if it is visible.
 
 Rules:
 - Do not infer safety, contamination, current condition, or whether anything physically disappeared.
@@ -35,7 +39,7 @@ Rules:
 - Edges, legends and blank areas give no evidence. Do not guess.
 
 Return JSON only, in this shape:
-{"detections": [{"class": "<one of the classes>", "label": "<verbatim text or null>", "box": [0.0, 0.0, 0.0, 0.0], "uncertainty": "low|medium|high", "uncertainty_reason": "<short>"}]}
+{"detections": [{"class": "<quarry_gravel_pit or cemetery>", "label": "<verbatim text or null>", "box": [0.0, 0.0, 0.0, 0.0], "uncertainty": "low|medium|high", "uncertainty_reason": "<short>"}]}
 """
 
 
@@ -131,6 +135,28 @@ def load_key():
     return None, None, None
 
 
+def scope_live_reading(reading):
+    """Keep only LIVE_CLASSES detections from a validated reading.
+
+    Items outside the live scope are counted in `rejected`, never repaired. If the model
+    returned validated items but none is in scope, the reading is unresolved, not empty.
+    """
+    if reading.get("state") != "model_reading":
+        return reading
+    kept, dropped = [], []
+    for det in reading["detections"]:
+        (kept if det["class"] in LIVE_CLASSES else dropped).append(det)
+    if not dropped:
+        return reading
+    rejected = list(reading.get("rejected") or []) + [
+        {"reason": "class outside live scope"} for _ in dropped]
+    if not kept:
+        return {"state": "unresolved", "detections": [], "rejected": rejected,
+                "unresolved_reason": "every returned item was outside the live scope or failed validation"}
+    renumbered = [dict(det, id="d%d" % (i + 1)) for i, det in enumerate(kept)]
+    return dict(reading, detections=renumbered, rejected=rejected)
+
+
 def redact(text, key):
     text = str(text)
     if key:
@@ -192,7 +218,7 @@ class GeminiReader:
             u = payload.get("usageMetadata") or {}
             usage = {"prompt": u.get("promptTokenCount"), "output": u.get("candidatesTokenCount"),
                      "thoughts": u.get("thoughtsTokenCount"), "total": u.get("totalTokenCount")}
-            reading = contract.interpret(text, finish)
+            reading = scope_live_reading(contract.interpret(text, finish))
         except urllib.error.HTTPError as e:
             reading = contract.error_reading("model provider returned HTTP %d" % e.code)
         except (socket.timeout, TimeoutError):
